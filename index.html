@@ -22,7 +22,7 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="enhancements.css">
-  <link rel="stylesheet" href="homepage.css?v=20261201-hero-insurance">
+  <link rel="stylesheet" href="homepage.css?v=20261201-booking-card">
   <script defer src="script.js"></script>
   <script defer src="homepage.js"></script>
   <script type="application/ld+json">
@@ -107,20 +107,7 @@
         </div>
         <figure class="home-portrait">
           <img src="assets/images/homepage-hero.webp" alt="Logan Carton, PMHNP-BC, welcoming you to Back to Life Mental Health" width="1145" height="1373" fetchpriority="high" decoding="async">
-          <figcaption>
-            <strong>Logan Carton, PMHNP-BC</strong>
-            <span>Psychiatric mental health nurse practitioner</span>
-            <div class="home-portrait-payment">
-              <a class="home-payment-link" href="insurance-payment.html">Private pay &amp; select insurance accepted</a>
-              <ul class="home-insurers" aria-label="Insurance companies">
-                <li><img src="assets/images/aetna.webp" alt="Aetna" width="48" height="40" decoding="async"></li>
-                <li><img src="assets/images/bcbs.webp" alt="Blue Cross Blue Shield of Arizona" width="48" height="40" decoding="async"></li>
-                <li><img src="assets/images/cigna.webp" alt="Cigna" width="48" height="40" decoding="async"></li>
-                <li><img src="assets/images/uhc.webp" alt="UnitedHealthcare" width="48" height="40" decoding="async"></li>
-                <li class="home-insurer-oscar">Oscar</li>
-              </ul>
-            </div>
-          </figcaption>
+          <figcaption><strong>Logan Carton, PMHNP-BC</strong><span>Psychiatric mental health nurse practitioner</span></figcaption>
         </figure>
       </div>
     </section>
@@ -181,7 +168,13 @@
       </div>
     </section>
 
-    <nav class="container home-resource-links" aria-label="Patient resources" data-patient-resources><a href="current-patients.html"><span>Already a patient?</span><strong>Open patient resources <span aria-hidden="true">↗</span></strong></a><a href="telehealth.html"><span>Visiting from home?</span><strong>Prepare for telehealth <span aria-hidden="true">↗</span></strong></a><a href="contact.html"><span>Coming to Anthem?</span><strong>Find the office <span aria-hidden="true">↗</span></strong></a></nav>
+    <section class="home-section home-practical insurance-section" aria-labelledby="practical-heading" data-patient-resources>
+      <div class="container">
+        <div class="home-section-heading"><div><span class="eyebrow">Before you book</span><h2 id="practical-heading">Let’s make the practical<br>part easier.</h2></div><div class="home-payment-copy"><p>In network with select commercial plans. Benefits vary by plan.</p><p>Private pay is available; call for current rates. Medicare and Medicaid/AHCCCS are not accepted.</p><a class="text-link" href="insurance-payment.html">Insurance &amp; payment details <span aria-hidden="true">↗</span></a></div></div>
+        <div class="home-insurers" aria-label="Insurance companies; participation varies by plan"><img src="assets/images/aetna.webp" alt="Aetna" width="300" height="300" loading="lazy" decoding="async"><img src="assets/images/bcbs.webp" alt="Blue Cross Blue Shield of Arizona" width="300" height="300" loading="lazy" decoding="async"><img src="assets/images/cigna.webp" alt="Cigna" width="300" height="300" loading="lazy" decoding="async"><img src="assets/images/uhc.webp" alt="UnitedHealthcare" width="300" height="300" loading="lazy" decoding="async"><span>Oscar</span></div>
+        <nav class="home-resource-links" aria-label="Patient resources"><a href="current-patients.html"><span>Already a patient?</span><strong>Open patient resources <span aria-hidden="true">↗</span></strong></a><a href="telehealth.html"><span>Visiting from home?</span><strong>Prepare for telehealth <span aria-hidden="true">↗</span></strong></a><a href="contact.html"><span>Coming to Anthem?</span><strong>Find the office <span aria-hidden="true">↗</span></strong></a></nav>
+      </div>
+    </section>
 
     <section class="home-community" aria-label="Articles featured in Anthem Living">
       <div class="container home-articles-grid">
