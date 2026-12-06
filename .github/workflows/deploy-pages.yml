@@ -97,6 +97,12 @@ jobs:
             "https://${CLOUDFLARE_PAGES_PROJECT_NAME}.pages.dev" \
             preview
 
+      - name: Verify public production routes and indexing headers
+        run: |
+          bash scripts/verify-production-routes.sh \
+            "https://www.back-to-life-mental-health.com" \
+            production
+
       - name: Install Chromium for Task 2 acceptance
         run: |
           npm install --no-save --no-package-lock playwright
