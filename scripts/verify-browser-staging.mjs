@@ -156,30 +156,45 @@ async function schedulerLifecycle(page, label, mobile = false) {
 }
 
 async function guidedHomepage(page, label, columns) {
-  const cards = page.locator('#find-your-start .start-cards');
-  const links = cards.getByRole('link');
+  const grid = page.locator('#find-your-start .start-cards');
+  const cards = grid.locator('details');
+  const openCards = grid.locator('details[open]');
   const paths = [
     ['I’m starting care', '/new-patients#first-visit'],
     ['I’m changing providers', '/new-patients#changing-providers'],
     ['I’m looking for my teen', '/new-patients#teen-care'],
     ['I’m exploring medication', '/medication-management']
   ];
-  assert(await links.count() === paths.length, `${label}: expected four starting points`);
-  const gridColumns = await cards.evaluate(node => getComputedStyle(node).gridTemplateColumns.split(' ').length);
+  assert(await cards.count() === paths.length, `${label}: expected four starting points`);
+  const gridColumns = await grid.evaluate(node => getComputedStyle(node).gridTemplateColumns.split(' ').length);
   assert(gridColumns === columns, `${label}: expected ${columns} card columns`);
+  assert(await openCards.count() === 0, `${label}: starting points should begin collapsed`);
 
-  for (const [title, path] of paths) {
-    const link = cards.getByRole('link', { name: title, exact: true });
-    assert(await link.isVisible(), `${label}: missing link for ${title}`);
+  const homeUrl = page.url();
+  for (const [index, [title, path]] of paths.entries()) {
+    const card = cards.nth(index);
+    const summary = card.locator('summary');
+    assert((await summary.locator('.start-card-title').innerText()) === title, `${label}: missing ${title}`);
+    await summary.click();
+    assert(await card.getAttribute('open') !== null, `${label}: ${title} did not open`);
+    assert(await openCards.count() === 1, `${label}: expected only one open starting point`);
+    assert(page.url() === homeUrl, `${label}: ${title} left the homepage`);
+    const link = card.getByRole('link');
+    assert(await link.isVisible(), `${label}: optional details link is hidden`);
     assert(await link.getAttribute('href') === path, `${label}: wrong destination for ${title}`);
-    await Promise.all([page.waitForURL(new URL(path, baseUrl).href), link.click()]);
-    const target = new URL(path, baseUrl).hash;
-    if (target) assert(await page.locator(target).count() === 1, `${label}: missing ${target}`);
-    await goto(page, '/');
   }
-  await links.first().focus();
-  await links.first().press('Tab');
-  assert(await links.nth(1).evaluate(node => node === document.activeElement), `${label}: card keyboard order changed`);
+  await cards.last().locator('summary').click();
+  assert(await openCards.count() === 0, `${label}: starting point did not collapse`);
+
+  const first = cards.first().locator('summary');
+  await first.focus();
+  await first.press('Enter');
+  assert(await cards.first().getAttribute('open') !== null, `${label}: Enter did not open the starting point`);
+  await first.press('Space');
+  assert(await openCards.count() === 0, `${label}: Space did not close the starting point`);
+  await first.press('Tab');
+  const second = cards.nth(1).locator('summary');
+  assert(await second.evaluate(node => node === document.activeElement), `${label}: card keyboard order changed`);
   assert(await page.locator('[data-patient-resources]').count() === 1, `${label}: duplicated practical resources`);
   await page.evaluate(() => {
     document.activeElement?.blur();
@@ -187,7 +202,6 @@ async function guidedHomepage(page, label, columns) {
   });
   await page.waitForTimeout(300);
 }
-
 
 async function verifyStaticBuild(request) {
   for (const path of publicRoutes) {
