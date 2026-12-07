@@ -10,7 +10,7 @@
 .home-page a:focus-visible { outline: 3px solid var(--home-rust); outline-offset: 5px; }
 .home-page .home-section { padding: 78px 0; }
 .home-page [id] { scroll-margin-top: 110px; }
-.home-page .home-hero { padding: 54px 0 72px; background: var(--cream); }
+.home-page .home-hero { padding: 54px 0 28px; background: var(--cream); }
 .home-page .home-hero-grid { display: grid; grid-template-columns: 1.06fr 1fr; gap: 64px; align-items: center; }
 .home-page .home-hero h1 { font-size: clamp(58px, 6.7vw, 88px); line-height: 1.04; }
 .home-page .home-hero h1 em { color: var(--home-rust); font-weight: 600; }
