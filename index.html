@@ -22,7 +22,7 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="enhancements.css">
-  <link rel="stylesheet" href="homepage.css?v=20261206-care-cards">
+  <link rel="stylesheet" href="homepage.css?v=20261206-inline-care-cards">
   <script defer src="script.js"></script>
   <script type="application/ld+json">
   {
@@ -113,26 +113,50 @@
       <div class="container">
         <h2 id="start-heading">What brings you here?</h2>
         <div class="start-cards">
-          <a class="start-card" id="start-first" href="new-patients.html#first-visit" aria-labelledby="start-first-label" aria-describedby="start-first-description">
-            <span class="start-card-title" id="start-first-label">I’m starting care</span>
-            <span class="start-card-arrow" aria-hidden="true">→</span>
-            <span class="start-card-description" id="start-first-description">You don’t have to have it all figured out before your first visit.</span>
-          </a>
-          <a class="start-card" id="start-transfer" href="new-patients.html#changing-providers" aria-labelledby="start-transfer-label" aria-describedby="start-transfer-description">
-            <span class="start-card-title" id="start-transfer-label">I’m changing providers</span>
-            <span class="start-card-arrow" aria-hidden="true">→</span>
-            <span class="start-card-description" id="start-transfer-description">We’ll talk through what’s helped, what hasn’t, and what you’d like to change.</span>
-          </a>
-          <a class="start-card" id="start-teen" href="new-patients.html#teen-care" aria-labelledby="start-teen-label" aria-describedby="start-teen-description">
-            <span class="start-card-title" id="start-teen-label">I’m looking for my teen</span>
-            <span class="start-card-arrow" aria-hidden="true">→</span>
-            <span class="start-card-description" id="start-teen-description">We’ll make room for what you’ve noticed and what your teen wants us to understand.</span>
-          </a>
-          <a class="start-card" id="start-options" href="medication-management.html" aria-labelledby="start-options-label" aria-describedby="start-options-description">
-            <span class="start-card-title" id="start-options-label">I’m exploring medication</span>
-            <span class="start-card-arrow" aria-hidden="true">→</span>
-            <span class="start-card-description" id="start-options-description">We’ll talk through your options and whether medication makes sense for you.</span>
-          </a>
+          <details class="start-card" id="start-first" name="home-care-paths">
+            <summary class="start-card-summary" aria-labelledby="start-first-label" aria-describedby="start-first-description">
+              <span class="start-card-title" id="start-first-label">I’m starting care</span>
+              <span class="start-card-toggle" aria-hidden="true"></span>
+              <span class="start-card-description" id="start-first-description">You don’t have to have it all figured out before your first visit.</span>
+            </summary>
+            <div class="start-card-content">
+              <p>Your first visit is a conversation about what’s been difficult, what you’ve tried, and what you want to change.</p>
+              <a class="text-link" href="new-patients.html#first-visit">What to expect at your first visit <span aria-hidden="true">→</span></a>
+            </div>
+          </details>
+          <details class="start-card" id="start-transfer" name="home-care-paths">
+            <summary class="start-card-summary" aria-labelledby="start-transfer-label" aria-describedby="start-transfer-description">
+              <span class="start-card-title" id="start-transfer-label">I’m changing providers</span>
+              <span class="start-card-toggle" aria-hidden="true"></span>
+              <span class="start-card-description" id="start-transfer-description">We’ll talk through what’s helped, what hasn’t, and what you’d like to change.</span>
+            </summary>
+            <div class="start-card-content">
+              <p>Bring your current medication list and any records you have. We’ll review what’s been working and talk through whether to continue the same plan.</p>
+              <a class="text-link" href="new-patients.html#changing-providers">Preparing to change providers <span aria-hidden="true">→</span></a>
+            </div>
+          </details>
+          <details class="start-card" id="start-teen" name="home-care-paths">
+            <summary class="start-card-summary" aria-labelledby="start-teen-label" aria-describedby="start-teen-description">
+              <span class="start-card-title" id="start-teen-label">I’m looking for my teen</span>
+              <span class="start-card-toggle" aria-hidden="true"></span>
+              <span class="start-card-description" id="start-teen-description">We’ll make room for what you’ve noticed and what your teen wants us to understand.</span>
+            </summary>
+            <div class="start-card-content">
+              <p>We’ll talk about what’s changed at home, at school, or with friends. Call the office if you have questions about age or how family members take part.</p>
+              <a class="text-link" href="new-patients.html#teen-care">Starting care for your teen <span aria-hidden="true">→</span></a>
+            </div>
+          </details>
+          <details class="start-card" id="start-options" name="home-care-paths">
+            <summary class="start-card-summary" aria-labelledby="start-options-label" aria-describedby="start-options-description">
+              <span class="start-card-title" id="start-options-label">I’m exploring medication</span>
+              <span class="start-card-toggle" aria-hidden="true"></span>
+              <span class="start-card-description" id="start-options-description">We’ll talk through your options and whether medication makes sense for you.</span>
+            </summary>
+            <div class="start-card-content">
+              <p>We’ll review possible benefits, side effects, and alternatives together. The first visit starts with an evaluation.</p>
+              <a class="text-link" href="medication-management.html">How medication management works <span aria-hidden="true">→</span></a>
+            </div>
+          </details>
         </div>
         <div class="home-start-footer"><span>Not sure which fits? That’s okay.</span><a class="text-link" href="tel:+14803138583">Talk with the office <span aria-hidden="true">↗</span></a></div>
       </div>
