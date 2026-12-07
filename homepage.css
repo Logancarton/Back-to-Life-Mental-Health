@@ -1,6 +1,11 @@
 /* Homepage only: shared navigation, portal, and scheduling styles stay in the
    existing stylesheets. Every new component is scoped to .home-page. */
 .home-page { --home-rust: #91563d; }
+.home-page .site-header .brand-logo-image {
+  display: block;
+  width: clamp(180px, 22vw, 260px);
+  height: auto;
+}
 .home-page h1, .home-page h2, .home-page h3 { margin: 0; }
 .home-page h1, .home-page h2 { font-family: "Playfair Display", Georgia, serif; font-weight: 600; letter-spacing: -.045em; }
 .home-page h2 { font-size: clamp(32px, 3.6vw, 47px); line-height: 1.13; }
@@ -11,7 +16,7 @@
 .home-page .home-section { padding: 78px 0; }
 .home-page [id] { scroll-margin-top: 110px; }
 .home-page .home-hero { padding: 54px 0 28px; background: var(--cream); }
-.home-page .home-hero-grid { display: grid; grid-template-columns: 1.06fr 1fr; gap: 40px; align-items: center; max-width: 1040px; }
+.home-page .home-hero-grid { display: grid; grid-template-columns: 1.06fr 1fr; gap: 64px; align-items: center; }
 .home-page .home-hero h1 { font-size: clamp(58px, 6.7vw, 88px); line-height: 1.04; }
 .home-page .home-hero h1 em { color: var(--home-rust); font-weight: 600; }
 .home-page .home-intro { margin: 24px 0 16px; font-size: 23px; line-height: 1.5; }
@@ -29,7 +34,6 @@
   align-items: center;
   justify-items: center;
   gap: 4px clamp(4px, 1vw, 12px);
-  max-width: 860px;
   margin-top: 20px;
 }
 .home-page .home-insurers-label {
