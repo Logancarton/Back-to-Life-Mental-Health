@@ -250,7 +250,7 @@ const nav = document.querySelector('[data-nav]');
 
 // Give established patients a consistent, quiet portal entry point on every
 // full public page without duplicating another navigation system in the HTML.
-if (nav && !hasRouteLink(nav, '/current-patients')) {
+if (nav && !nav.hasAttribute('data-patient-navigation') && !hasRouteLink(nav, '/current-patients')) {
   const patientPortalLink = document.createElement('a');
   patientPortalLink.href = '/current-patients';
   patientPortalLink.textContent = 'Patient Portal';
