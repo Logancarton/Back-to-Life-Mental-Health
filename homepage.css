@@ -28,30 +28,50 @@
 .home-page .start-cards {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
   gap: 14px;
   margin-top: 24px;
 }
 .home-page .start-card {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-content: start;
-  align-items: baseline;
-  gap: 6px 16px;
-  padding: 20px 24px;
   color: var(--ink);
   background: var(--cream);
   border: 1px solid var(--line);
   border-radius: 10px;
-  text-decoration: none;
 }
 .home-page .start-card:hover,
-.home-page .start-card:focus-visible {
+.home-page .start-card[open] {
   background: var(--sage-soft);
   border-color: var(--sage-dark);
 }
+.home-page .start-card-summary {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 6px 16px;
+  padding: 20px 24px;
+  border-radius: 9px;
+  cursor: pointer;
+  list-style: none;
+}
+.home-page .start-card-summary::-webkit-details-marker { display: none; }
+.home-page .start-card-summary:focus-visible { outline: 3px solid var(--home-rust); outline-offset: 4px; }
 .home-page .start-card-title { font-size: 17px; font-weight: 700; line-height: 1.35; }
-.home-page .start-card-arrow { color: var(--sage-dark); font-size: 21px; line-height: 1; }
+.home-page .start-card-toggle {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  color: var(--sage-dark);
+  font-size: 20px;
+  line-height: 1;
+}
+.home-page .start-card-toggle::before { content: "+"; }
+.home-page .start-card[open] .start-card-toggle::before { content: "−"; }
 .home-page .start-card-description { grid-column: 1 / -1; color: var(--ink-soft); font-size: 15px; line-height: 1.5; }
+.home-page .start-card-content { margin: 0 24px; padding: 15px 0 20px; border-top: 1px solid var(--line); }
+.home-page .start-card-content p { margin: 0 0 10px; line-height: 1.55; }
 .home-page .home-start-footer { display: flex; gap: 14px; align-items: center; justify-content: flex-end; font-size: 12px; color: var(--ink-soft); margin-top: 18px; }
 .home-page .home-start-footer .text-link { font-size: 12px; }
 .home-page .home-approach { background: var(--cream); }
@@ -163,7 +183,8 @@
   .home-page .home-section-heading > p br { display: none; }
   .home-page .eyebrow { margin-bottom: 12px; font-size: 10px; }
   .home-page .start-cards { grid-template-columns: 1fr; gap: 10px; margin-top: 18px; }
-  .home-page .start-card { padding: 15px 17px; }
+  .home-page .start-card-summary { padding: 15px 17px; }
+  .home-page .start-card-content { margin-inline: 17px; }
   .home-page .home-start-footer { justify-content: flex-start; flex-wrap: wrap; gap: 6px 12px; }
   .home-page .home-approach-grid { grid-template-columns: 1fr; gap: 32px; }
   .home-page .home-approach-copy { grid-row: 1; }
