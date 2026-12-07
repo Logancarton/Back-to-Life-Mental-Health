@@ -11,7 +11,7 @@
 .home-page .home-section { padding: 78px 0; }
 .home-page [id] { scroll-margin-top: 110px; }
 .home-page .home-hero { padding: 54px 0 28px; background: var(--cream); }
-.home-page .home-hero-grid { display: grid; grid-template-columns: 1.06fr 1fr; gap: 64px; align-items: center; }
+.home-page .home-hero-grid { display: grid; grid-template-columns: 1.06fr 1fr; gap: 40px; align-items: center; max-width: 1040px; }
 .home-page .home-hero h1 { font-size: clamp(58px, 6.7vw, 88px); line-height: 1.04; }
 .home-page .home-hero h1 em { color: var(--home-rust); font-weight: 600; }
 .home-page .home-intro { margin: 24px 0 16px; font-size: 23px; line-height: 1.5; }
@@ -29,6 +29,7 @@
   align-items: center;
   justify-items: center;
   gap: 4px clamp(4px, 1vw, 12px);
+  max-width: 860px;
   margin-top: 20px;
 }
 .home-page .home-insurers-label {
