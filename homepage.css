@@ -34,7 +34,10 @@
   align-items: center;
   justify-items: center;
   gap: 4px clamp(4px, 1vw, 12px);
-  margin-top: 20px;
+  margin-top: 28px;
+  padding: 12px clamp(10px, 2vw, 24px) 6px;
+  background: #e6ede8;
+  border-radius: 10px;
 }
 .home-page .home-insurers-label {
   grid-column: 1 / -1;
