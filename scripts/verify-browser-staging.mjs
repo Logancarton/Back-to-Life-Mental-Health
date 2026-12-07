@@ -155,40 +155,39 @@ async function schedulerLifecycle(page, label, mobile = false) {
   await page.waitForFunction(() => document.querySelector('[data-scheduler-dialog]')?.open === false);
 }
 
-async function guidedHomepage(page, label) {
-  const tabs = page.getByRole('tab');
-  const panel = page.getByRole('tabpanel');
-  assert(await tabs.count() === 4, `${label}: expected four starting points`);
-  const titles = [
-    'You don’t need to have it all figured out.',
-    'Your experience comes with you.',
-    'Room for your concerns. And their perspective.',
-    'Understand the why. Talk through the tradeoffs.'
+async function guidedHomepage(page, label, columns) {
+  const cards = page.locator('#find-your-start .start-cards');
+  const links = cards.getByRole('link');
+  const paths = [
+    ['I’m starting care', '/new-patients#first-visit'],
+    ['I’m changing providers', '/new-patients#changing-providers'],
+    ['I’m looking for my teen', '/new-patients#teen-care'],
+    ['I’m exploring medication', '/medication-management']
   ];
-  for (let i = 0; i < titles.length; i += 1) {
-    await tabs.nth(i).click();
-    assert(await tabs.nth(i).getAttribute('aria-selected') === 'true', `${label}: selection ${i} missing`);
-    assert(await panel.count() === 1, `${label}: more than one visible panel`);
-    const heading = (await panel.locator('h3').innerText()).replace(/\s+/g, ' ').trim();
-    assert(heading === titles[i], `${label}: wrong content for selection ${i}`);
-    await noOverflow(page, `${label} path ${i}`);
-    const link = panel.locator('a').first();
-    assert(await link.isVisible(), `${label}: next-step link missing`);
-    const destination = await link.getAttribute('href');
-    const response = await page.context().request.get(new URL(destination, baseUrl).href);
-    assert(response.ok(), `${label}: next-step destination failed`);
+  assert(await links.count() === paths.length, `${label}: expected four starting points`);
+  const gridColumns = await cards.evaluate(node => getComputedStyle(node).gridTemplateColumns.split(' ').length);
+  assert(gridColumns === columns, `${label}: expected ${columns} card columns`);
+
+  for (const [title, path] of paths) {
+    const link = cards.getByRole('link', { name: title, exact: true });
+    assert(await link.isVisible(), `${label}: missing link for ${title}`);
+    assert(await link.getAttribute('href') === path, `${label}: wrong destination for ${title}`);
+    await Promise.all([page.waitForURL(new URL(path, baseUrl).href), link.click()]);
+    const target = new URL(path, baseUrl).hash;
+    if (target) assert(await page.locator(target).count() === 1, `${label}: missing ${target}`);
+    await goto(page, '/');
   }
-  await tabs.nth(3).press('ArrowRight');
-  assert(await tabs.nth(0).getAttribute('aria-selected') === 'true', `${label}: arrow wrap failed`);
-  await tabs.nth(0).press('End');
-  assert(await tabs.nth(3).getAttribute('aria-selected') === 'true', `${label}: End failed`);
-  await tabs.nth(3).press('Home');
-  assert(await tabs.nth(0).getAttribute('aria-selected') === 'true', `${label}: Home failed`);
-  assert(await tabs.nth(0).evaluate(node => node === document.activeElement), `${label}: focus lost`);
+  await links.first().focus();
+  await links.first().press('Tab');
+  assert(await links.nth(1).evaluate(node => node === document.activeElement), `${label}: card keyboard order changed`);
   assert(await page.locator('[data-patient-resources]').count() === 1, `${label}: duplicated practical resources`);
-  await page.evaluate(() => window.scrollTo(0, 0));
+  await page.evaluate(() => {
+    document.activeElement?.blur();
+    window.scrollTo(0, 0);
+  });
   await page.waitForTimeout(300);
 }
+
 
 async function verifyStaticBuild(request) {
   for (const path of publicRoutes) {
@@ -260,7 +259,7 @@ try {
   await desktop.waitForTimeout(200);
   await noOverflow(desktop, 'desktop home');
   await schedulerLifecycle(desktop, 'desktop scheduler');
-  await guidedHomepage(desktop, 'desktop guided homepage');
+  await guidedHomepage(desktop, 'desktop guided homepage', 2);
   await publish('success', 'Desktop homepage and scheduler passed', 'task2-desktop-home');
 
   await goto(desktop, '/current-patients');
@@ -343,7 +342,7 @@ try {
   assert(await toggle.getAttribute('aria-expanded') === 'false', 'Mobile hamburger did not close');
   assert(!(await nav.evaluate((node) => node.classList.contains('open'))), 'Mobile nav stayed open');
   await noOverflow(mobile, 'mobile home');
-  await guidedHomepage(mobile, 'mobile guided homepage');
+  await guidedHomepage(mobile, 'mobile guided homepage', 1);
   await schedulerLifecycle(mobile, 'mobile scheduler', true);
   await publish('success', 'Mobile hamburger/scheduler passed', 'task2-mobile-home');
 
@@ -360,7 +359,7 @@ try {
   const fallbackContext = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 390, height: 844 } });
   const fallback = await fallbackContext.newPage();
   await goto(fallback, '/');
-  assert(await fallback.locator('[data-start-panel]:visible').count() === 4, 'No-JavaScript starting paths missing');
+  await guidedHomepage(fallback, 'no-JavaScript guided homepage', 1);
   await noOverflow(fallback, 'no-JavaScript homepage');
   await fallbackContext.close();
 
