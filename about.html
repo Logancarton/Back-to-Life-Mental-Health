@@ -14,7 +14,9 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="enhancements.css">
+  <link rel="stylesheet" href="redesign-nav.css">
   <script defer src="script.js"></script>
+  <script defer src="homepage-nav.js"></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -38,7 +40,57 @@
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
-  <header class="site-header" data-header><div class="container nav-wrap"><a class="brand brand-logo-link" href="index.html" aria-label="Back to Life Mental Health home"><img class="brand-logo-image" src="assets/images/btlmh-logo.webp" alt="Back to Life Mental Health" width="600" height="160"></a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-menu-toggle><span></span><span></span><span></span><span class="sr-only">Toggle navigation</span></button><nav class="site-nav" id="site-nav" data-nav aria-label="Primary navigation"><a href="index.html">Home</a><a href="services.html">Services</a><a href="medication-management.html">Medication Management</a><a href="new-patients.html">New Patients</a><a class="active" href="about.html">About Us</a><a href="contact.html">Contact</a><a class="button button-small" href="https://d2oe0ra32qx05a.cloudfront.net/?practiceKey=k_1_108034" target="_blank" rel="noopener">Book Appointment</a></nav></div></header>
+  <header class="site-header redesign-header" data-header>
+    <div class="container nav-wrap">
+      <a class="brand brand-logo-link" href="index.html" aria-label="Back to Life Mental Health home"><img class="brand-logo-image" src="assets/images/btlmh-logo.webp" alt="Back to Life Mental Health" width="600" height="160"></a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-menu-toggle>
+        <span></span><span></span><span></span><span class="sr-only">Toggle navigation</span>
+      </button>
+      <nav class="site-nav" id="site-nav" data-nav data-patient-navigation aria-label="Primary navigation">
+        <a href="index.html" aria-current="page">Home</a>
+        <details class="home-nav-group" name="homepage-navigation">
+          <summary>Services</summary>
+          <ul class="home-nav-links" role="list">
+            <li><a href="services.html">Services Overview</a></li>
+            <li><a href="psychiatric-evaluation.html">Psychiatric Evaluation</a></li>
+            <li><a href="medication-management.html">Medication Management</a></li>
+            <li><a href="telehealth.html">Telehealth</a></li>
+          </ul>
+        </details>
+        <details class="home-nav-group" name="homepage-navigation">
+          <summary>Conditions</summary>
+          <ul class="home-nav-links home-nav-conditions" role="list">
+            <li><a href="anxiety.html">Anxiety</a></li>
+            <li><a href="depression.html">Depression</a></li>
+            <li><a href="adhd.html">ADHD</a></li>
+            <li><a href="ptsd.html">PTSD</a></li>
+            <li><a href="ocd.html">OCD</a></li>
+            <li><a href="bipolar.html">Bipolar Disorder</a></li>
+            <li><a href="grief-loss.html">Grief &amp; Loss</a></li>
+            <li><a href="life-transitions.html">Life Transitions</a></li>
+          </ul>
+        </details>
+        <details class="home-nav-group" name="homepage-navigation">
+          <summary>About Us</summary>
+          <ul class="home-nav-links" role="list">
+            <li><a href="about.html">About the Practice</a></li>
+            <li><a href="north-phoenix-psychiatric-care.html">North Phoenix &amp; North Valley</a></li>
+          </ul>
+        </details>
+        <a href="contact.html">Contact</a>
+        <a href="insurance-payment.html">Insurance &amp; Private Pay</a>
+        <a href="new-patients.html">New Patients</a>
+        <details class="home-nav-group home-nav-group-end" name="homepage-navigation">
+          <summary>Current Patients</summary>
+          <ul class="home-nav-links" role="list">
+            <li><a href="https://portal.kareo.com/">Patient Portal</a></li>
+            <li><a href="https://telehealth.kareo.com/lcarton">Join Telehealth Visit</a></li>
+            <li><a href="current-patients.html#secure-message">Message Your Provider</a></li>
+          </ul>
+        </details>
+      </nav>
+    </div>
+  </header>
 
   <main id="main">
     <section class="page-hero" style="min-height:570px;display:flex;align-items:center;padding:48px 0 62px;color:white;background:linear-gradient(90deg,rgba(12,31,37,.95) 0%,rgba(12,31,37,.84) 36%,rgba(12,31,37,.48) 62%,rgba(12,31,37,.16) 100%),url('assets/images/about-collaboration.webp') center/cover no-repeat;"><div class="container page-hero-inner reveal" style="position:relative;max-width:1180px"><span class="eyebrow" style="color:#efd8c8">Who we are</span><h1 style="max-width:620px;color:white;text-shadow:0 2px 18px rgba(0,0,0,.22)">A small practice by design.</h1><p style="max-width:620px;color:white;text-shadow:0 2px 18px rgba(0,0,0,.22)">Back to Life Mental Health is an independent psychiatric practice focused on personal communication, thoughtful care, and making the treatment process easier to navigate.</p></div></section>

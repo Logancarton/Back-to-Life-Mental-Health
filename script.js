@@ -286,7 +286,7 @@ if (menuToggle && nav) {
     if (event.key === 'Escape' && nav.classList.contains('open')) closeMenu({ returnFocus: true });
   });
   window.addEventListener('resize', () => {
-    if (window.innerWidth > 820 && nav.classList.contains('open')) closeMenu();
+    if (getComputedStyle(menuToggle).display === 'none' && nav.classList.contains('open')) closeMenu();
   });
 }
 

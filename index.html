@@ -22,6 +22,7 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="enhancements.css">
+  <link rel="stylesheet" href="redesign-nav.css">
   <link rel="stylesheet" href="homepage.css?v=homepage-redesign">
   <script defer src="script.js"></script>
   <script defer src="homepage-topics.js"></script>
@@ -71,24 +72,11 @@
     }
   }
   </script>
-  <style>
-    @media (min-width: 821px) and (max-width: 1220px) {
-      .home-page .site-header .nav-wrap { gap: 14px; }
-      .home-page .site-header .brand-logo-image { width: clamp(132px, 17vw, 180px); }
-      .home-page .site-header .site-nav { gap: 10px; font-size: 12px; }
-      .home-page .home-nav-group > summary { gap: 6px; }
-    }
-    @media (min-width: 821px) and (max-width: 900px) {
-      .home-page .site-header .nav-wrap { gap: 10px; }
-      .home-page .site-header .brand-logo-image { width: 120px; }
-      .home-page .site-header .site-nav { gap: 6px; }
-    }
-  </style>
 </head>
 <body class="home-page">
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <header class="site-header" data-header>
+  <header class="site-header redesign-header" data-header>
     <div class="container nav-wrap">
       <a class="brand brand-logo-link" href="index.html" aria-label="Back to Life Mental Health home"><img class="brand-logo-image" src="assets/images/btlmh-logo.webp" alt="Back to Life Mental Health" width="600" height="160"></a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-menu-toggle>
@@ -118,9 +106,15 @@
             <li><a href="life-transitions.html">Life Transitions</a></li>
           </ul>
         </details>
-        <a href="about.html">About Us</a>
+        <details class="home-nav-group" name="homepage-navigation">
+          <summary>About Us</summary>
+          <ul class="home-nav-links" role="list">
+            <li><a href="about.html">About the Practice</a></li>
+            <li><a href="north-phoenix-psychiatric-care.html">North Phoenix &amp; North Valley</a></li>
+          </ul>
+        </details>
         <a href="contact.html">Contact</a>
-        <a href="insurance-payment.html">Insurance &amp; Payments</a>
+        <a href="insurance-payment.html">Insurance &amp; Private Pay</a>
         <a href="new-patients.html">New Patients</a>
         <details class="home-nav-group home-nav-group-end" name="homepage-navigation">
           <summary>Current Patients</summary>
