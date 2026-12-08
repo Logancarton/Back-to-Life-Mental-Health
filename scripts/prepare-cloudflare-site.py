@@ -9,6 +9,7 @@ block into every rendered page.
 
 from __future__ import annotations
 
+import hashlib
 import html
 import json
 import re
@@ -352,6 +353,43 @@ def prepare_shared_css(root: Path) -> None:
     text = styles.read_text(encoding="utf-8")
     if "Shared crisis-resource boundary" not in text:
         styles.write_text(f"{text.rstrip()}\n\n{CRISIS_CSS}\n", encoding="utf-8")
+
+
+# Shared CSS/JS are cached by browsers for hours, while HTML is revalidated on
+# every visit. Versioning each asset URL by its content makes a new page always
+# request the matching stylesheet and scripts instead of a stale cached copy.
+# script.js is last because it references scheduler.css.
+FINGERPRINTED_ASSETS = ("styles.css", "homepage.css", "scheduler.css", "homepage-topics.js", "script.js")
+
+
+def fingerprint_assets(root: Path, html_files: list[Path]) -> dict[str, str]:
+    versions: dict[str, str] = {}
+    for name in FINGERPRINTED_ASSETS:
+        path = root / name
+        if not path.is_file():
+            raise RuntimeError(f"{name} is missing from build output.")
+        if name == "script.js":
+            text = path.read_text(encoding="utf-8")
+            text, count = re.subn(
+                r"'scheduler\.css'", f"'scheduler.css?v={versions['scheduler.css']}'", text
+            )
+            if count != 1:
+                raise RuntimeError(f"Expected one scheduler.css reference in script.js; found {count}.")
+            path.write_text(text, encoding="utf-8")
+        versions[name] = hashlib.sha256(path.read_bytes()).hexdigest()[:10]
+
+    for page in html_files:
+        text = page.read_text(encoding="utf-8")
+        for name, version in versions.items():
+            text = re.sub(
+                rf'((?:href|src)=")(/?){re.escape(name)}(")',
+                rf"\g<1>\g<2>{name}?v={version}\g<3>",
+                text,
+            )
+        if re.search(r'(?:href|src)="/?(?:styles|homepage|scheduler)\.css"|src="/?(?:script|homepage-topics)\.js"', text):
+            raise RuntimeError(f"Unversioned shared asset reference remains in {page.name}.")
+        page.write_text(text, encoding="utf-8")
+    return versions
 
 
 def extract_title(text: str, page_name: str) -> str:
@@ -716,6 +754,7 @@ def main() -> int:
         img_total += total
         img_sized += sized
 
+    asset_versions = fingerprint_assets(root, html_files)
     sitemap_count = stamp_sitemap(root)
     media_pruned_bytes = prune_unused_media(root)
     verify_crisis_blocks(html_files)
@@ -736,6 +775,7 @@ def main() -> int:
     print(f"Added intrinsic width/height to {img_sized} of {img_total} <img> element(s).")
     print(f"Stamped {sitemap_count} sitemap URL(s) with source-derived lastmod dates.")
     print(f"Verified crisis resources on {len(html_files)} page(s).")
+    print(f"Versioned {len(asset_versions)} shared CSS/JS asset URL(s) so browsers never pair new pages with stale styles.")
     return 0
 
 

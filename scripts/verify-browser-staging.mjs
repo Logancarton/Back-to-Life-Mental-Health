@@ -171,7 +171,7 @@ async function verifyStaticBuild(request) {
     assert(source.includes('<meta property="og:description"'), `${path}: static og:description missing`);
     assert(source.includes('<meta property="og:url"'), `${path}: static og:url missing`);
     assert(source.includes('<meta name="twitter:card" content="summary_large_image">'), `${path}: static Twitter card missing`);
-    assert(source.includes('href="styles.css"'), `${path}: shared styles.css stylesheet missing`);
+    assert(/href="styles\.css\?v=[0-9a-f]{10}"/.test(source), `${path}: shared styles.css stylesheet missing`);
 
     const crisisBlocks = source.match(/class="container crisis-block"/g) || [];
     assert(crisisBlocks.length === 1, `${path}: expected one static crisis block, got ${crisisBlocks.length}`);
