@@ -71,13 +71,19 @@
     }
   }
   </script>
-<style>
-  .home-page-links { padding: 26px 0; background: var(--cream); }
-  .home-page-links-inner { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px 24px; }
-  .home-page-links-inner a { display: flex; justify-content: space-between; align-items: center; gap: 8px; min-height: 44px; padding: 6px 0; border-top: 1px solid var(--line); font-size: 14px; font-weight: 700; }
-  .home-page-links-inner a:hover { color: var(--home-rust); }
-  @media (max-width: 680px) { .home-page-links-inner { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-</style>
+  <style>
+    @media (min-width: 821px) and (max-width: 1220px) {
+      .home-page .site-header .nav-wrap { gap: 14px; }
+      .home-page .site-header .brand-logo-image { width: clamp(132px, 17vw, 180px); }
+      .home-page .site-header .site-nav { gap: 10px; font-size: 12px; }
+      .home-page .home-nav-group > summary { gap: 6px; }
+    }
+    @media (min-width: 821px) and (max-width: 900px) {
+      .home-page .site-header .nav-wrap { gap: 10px; }
+      .home-page .site-header .brand-logo-image { width: 120px; }
+      .home-page .site-header .site-nav { gap: 6px; }
+    }
+  </style>
 </head>
 <body class="home-page">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -114,6 +120,7 @@
         </details>
         <a href="about.html">About Us</a>
         <a href="contact.html">Contact</a>
+        <a href="insurance-payment.html">Insurance &amp; Payments</a>
         <a href="new-patients.html">New Patients</a>
         <details class="home-nav-group home-nav-group-end" name="homepage-navigation">
           <summary>Current Patients</summary>
@@ -153,9 +160,9 @@
       </div>
     </section>
 
-    <section class="home-topics" aria-labelledby="home-topics-heading">
+    <section class="home-topics" id="conditions" aria-labelledby="home-topics-heading">
       <div class="container">
-        <div class="home-topics-header">
+        <div class="home-topics-header" id="find-your-start">
           <div>
             <h2 id="home-topics-heading">Explore Mental Health</h2>
             <p>Common symptoms, how conditions are diagnosed, and treatment options.</p>
@@ -196,15 +203,6 @@
         </ul>
       </div>
     </section>
-
-    <nav class="home-page-links" id="find-your-start" aria-label="Explore patient information">
-      <div class="container home-page-links-inner">
-        <a href="new-patients.html">New patients <span aria-hidden="true">→</span></a>
-        <a href="services.html#conditions" id="conditions">Areas of care <span aria-hidden="true">→</span></a>
-        <a href="insurance-payment.html">Insurance &amp; payment <span aria-hidden="true">→</span></a>
-        <a href="current-patients.html">Current patients <span aria-hidden="true">→</span></a>
-      </div>
-    </nav>
 
     <section class="home-community" aria-label="Articles featured in Anthem Living">
       <div class="container home-articles-grid">
