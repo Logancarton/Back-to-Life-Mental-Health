@@ -1,0 +1,65 @@
+.services-care-approach {
+  padding: clamp(36px, 6vw, 78px) 0;
+  background: var(--cream);
+}
+#care-approach { scroll-margin-top: 96px; }
+.services-care-approach .home-approach-grid {
+  display: grid;
+  grid-template-columns: .9fr 1fr;
+  gap: clamp(30px, 7.5vw, 96px);
+  align-items: center;
+}
+.services-care-approach .home-approach-photo img {
+  width: 100%;
+  height: clamp(240px, 28vw, 360px);
+  object-fit: cover;
+  object-position: center 5%;
+  border-radius: 8px 8px 96px 8px;
+}
+.services-care-approach .home-approach-photo .eyebrow { margin: 20px 0 8px; }
+.services-care-approach .home-approach-photo p { margin: 0 0 14px; color: var(--ink-soft); font-size: 17px; }
+.services-care-approach h2 {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(32px, 3.6vw, 47px);
+  font-weight: 600;
+  letter-spacing: -.045em;
+  line-height: 1.13;
+  margin: 0;
+}
+.services-care-approach .home-care-path { list-style: none; padding: 0; margin: 30px 0 0; }
+.services-care-approach .home-care-path li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 42px 1fr;
+  gap: 18px;
+}
+.services-care-approach .home-care-path li + li { margin-top: 24px; }
+.services-care-approach .home-care-path li:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  width: 1px;
+  top: 42px;
+  bottom: -24px;
+  left: 20px;
+  background: #bccbbe;
+}
+.services-care-approach .home-path-number {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border: 1px solid #a7b9ab;
+  border-radius: 50%;
+  font-size: 12px;
+}
+.services-care-approach h3 {
+  font-family: "DM Sans", system-ui, sans-serif;
+  font-size: 18px;
+  line-height: 1.4;
+  margin: 4px 0 5px;
+}
+.services-care-approach .home-care-path p { margin: 0; color: var(--ink-soft); font-size: 14px; }
+@media (max-width: 700px) {
+  .services-care-approach .home-approach-grid { grid-template-columns: 1fr; }
+  .services-care-approach .home-approach-photo img { border-bottom-right-radius: 62px; }
+}
