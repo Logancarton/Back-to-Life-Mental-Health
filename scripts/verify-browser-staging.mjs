@@ -86,16 +86,12 @@ async function localAssetLoads(page, assetPath, label) {
   assert(response.ok(), `${label}: asset returned ${response.status()}: ${absolute}`);
 }
 
-async function heroUsesAsset(page, assetPath, label) {
+async function conditionHero(page, label) {
   const hero = page.locator('.condition-hero');
   assert(await hero.count() === 1, `${label}: condition hero missing`);
   assert(await hero.isVisible(), `${label}: condition hero not visible`);
-  const urls = await hero.evaluate((node) => {
-    const background = getComputedStyle(node).backgroundImage;
-    return [...background.matchAll(/url\(["']?(.*?)["']?\)/g)].map((match) => decodeURI(match[1]));
-  });
-  assert(urls.some((url) => url.endsWith(assetPath)), `${label}: expected hero asset ${assetPath}; got ${urls.join(', ') || 'none'}`);
-  await localAssetLoads(page, assetPath, label);
+  assert(await hero.locator('h1').count() === 1, `${label}: condition hero heading missing`);
+  assert(await hero.locator(`a[href="${schedulerUrl}"]`).count() === 1, `${label}: condition hero booking link missing`);
 }
 
 async function activeNav(page) {
@@ -155,52 +151,14 @@ async function schedulerLifecycle(page, label, mobile = false) {
   await page.waitForFunction(() => document.querySelector('[data-scheduler-dialog]')?.open === false);
 }
 
-async function guidedHomepage(page, label, columns) {
-  const grid = page.locator('#find-your-start .start-cards');
-  const cards = grid.locator('details');
-  const openCards = grid.locator('details[open]');
-  const paths = [
-    ['I’m starting care', '/new-patients#first-visit'],
-    ['I’m changing providers', '/new-patients#changing-providers'],
-    ['I’m looking for my teen', '/new-patients#teen-care'],
-    ['I’m exploring medication', '/medication-management']
-  ];
-  assert(await cards.count() === paths.length, `${label}: expected four starting points`);
-  const gridColumns = await grid.evaluate(node => getComputedStyle(node).gridTemplateColumns.split(' ').length);
-  assert(gridColumns === columns, `${label}: expected ${columns} card columns`);
-  assert(await openCards.count() === 0, `${label}: starting points should begin collapsed`);
-
-  const homeUrl = page.url();
-  for (const [index, [title, path]] of paths.entries()) {
-    const card = cards.nth(index);
-    const summary = card.locator('summary');
-    assert((await summary.locator('.start-card-title').innerText()) === title, `${label}: missing ${title}`);
-    await summary.click();
-    assert(await card.getAttribute('open') !== null, `${label}: ${title} did not open`);
-    assert(await openCards.count() === 1, `${label}: expected only one open starting point`);
-    assert(page.url() === homeUrl, `${label}: ${title} left the homepage`);
-    const link = card.getByRole('link');
-    assert(await link.isVisible(), `${label}: optional details link is hidden`);
-    assert(await link.getAttribute('href') === path, `${label}: wrong destination for ${title}`);
+async function guidedHomepage(page, label) {
+  const topics = page.locator('#home-topic-list a.home-topic-card');
+  assert(await topics.count() === 8, `${label}: expected eight condition topic cards`);
+  const hrefs = await topics.evaluateAll((links) => links.map((link) => new URL(link.href, window.location.href).pathname.replace(/\.html$/, '')));
+  for (const route of ['/anxiety', '/depression', '/adhd', '/ptsd', '/ocd', '/bipolar', '/grief-loss', '/life-transitions']) {
+    assert(hrefs.includes(route), `${label}: topic card for ${route} missing`);
   }
-  await cards.last().locator('summary').click();
-  assert(await openCards.count() === 0, `${label}: starting point did not collapse`);
-
-  const first = cards.first().locator('summary');
-  await first.focus();
-  await first.press('Enter');
-  assert(await cards.first().getAttribute('open') !== null, `${label}: Enter did not open the starting point`);
-  await first.press('Space');
-  assert(await openCards.count() === 0, `${label}: Space did not close the starting point`);
-  await first.press('Tab');
-  const second = cards.nth(1).locator('summary');
-  assert(await second.evaluate(node => node === document.activeElement), `${label}: card keyboard order changed`);
-  assert(await page.locator('[data-patient-resources]').count() === 1, `${label}: duplicated practical resources`);
-  await page.evaluate(() => {
-    document.activeElement?.blur();
-    window.scrollTo(0, 0);
-  });
-  await page.waitForTimeout(300);
+  assert(await page.locator('[data-patient-resources]').count() === 0, `${label}: injected resource grid reappeared`);
 }
 
 async function verifyStaticBuild(request) {
@@ -213,8 +171,7 @@ async function verifyStaticBuild(request) {
     assert(source.includes('<meta property="og:description"'), `${path}: static og:description missing`);
     assert(source.includes('<meta property="og:url"'), `${path}: static og:url missing`);
     assert(source.includes('<meta name="twitter:card" content="summary_large_image">'), `${path}: static Twitter card missing`);
-    assert(source.includes('href="enhancements-base.css"'), `${path}: parallel enhancements-base stylesheet missing`);
-    assert(source.includes('href="enhancements.css"'), `${path}: enhancements stylesheet missing`);
+    assert(source.includes('href="styles.css"'), `${path}: shared styles.css stylesheet missing`);
 
     const crisisBlocks = source.match(/class="container crisis-block"/g) || [];
     assert(crisisBlocks.length === 1, `${path}: expected one static crisis block, got ${crisisBlocks.length}`);
@@ -229,10 +186,9 @@ async function verifyStaticBuild(request) {
     }
   }
 
-  const cssResponse = await request.get(`${baseUrl}/enhancements.css`, { timeout: 15000 });
-  assert(cssResponse.ok(), `enhancements.css returned ${cssResponse.status()}`);
-  const css = await cssResponse.text();
-  assert(!/@import\s+url\(["']enhancements-base\.css["']\)/i.test(css), 'enhancements.css still contains render-blocking @import');
+  const cssResponse = await request.get(`${baseUrl}/styles.css`, { timeout: 15000 });
+  assert(cssResponse.ok(), `styles.css returned ${cssResponse.status()}`);
+  assert((await cssResponse.text()).includes('.crisis-block'), 'styles.css is missing crisis-resource styles');
 
   const sitemapResponse = await request.get(`${baseUrl}/sitemap.xml`, { timeout: 15000 });
   assert(sitemapResponse.ok(), `sitemap.xml returned ${sitemapResponse.status()}`);
@@ -241,14 +197,7 @@ async function verifyStaticBuild(request) {
   assert(lastmods.length === publicRoutes.length, `sitemap expected ${publicRoutes.length} lastmod values, got ${lastmods.length}`);
 }
 
-const conditionPhotography = [
-  ['/anxiety', 'assets/images/anxiety.webp'],
-  ['/adhd', 'assets/images/organized-desk.webp'],
-  ['/ptsd', 'assets/images/ptsd-safe.webp'],
-  ['/ocd', 'assets/images/ocd-organizing.webp'],
-  ['/grief-loss', 'assets/images/grief-and-loss.webp'],
-  ['/medication-management', 'assets/images/script-pad.webp']
-];
+const conditionRoutes = ['/anxiety', '/depression', '/adhd', '/ptsd', '/ocd', '/bipolar', '/grief-loss', '/life-transitions'];
 
 let browser;
 try {
@@ -273,12 +222,11 @@ try {
   await desktop.waitForTimeout(200);
   await noOverflow(desktop, 'desktop home');
   await schedulerLifecycle(desktop, 'desktop scheduler');
-  await guidedHomepage(desktop, 'desktop guided homepage', 2);
+  await guidedHomepage(desktop, 'desktop homepage topics');
   await publish('success', 'Desktop homepage and scheduler passed', 'task2-desktop-home');
 
   await goto(desktop, '/current-patients');
-  const currentPatientTopLinks = await desktop.locator('[data-nav] a').evaluateAll((links) => links.filter((link) => new URL(link.href, window.location.href).pathname.replace(/\/+$/, '') === '/current-patients').length);
-  assert(currentPatientTopLinks === 1, `Current Patients expected one top-nav route found ${currentPatientTopLinks}`);
+  assert(await desktop.locator('[data-nav] summary.is-current').count() === 1, 'Current Patients menu group not highlighted');
   assert(JSON.stringify(await activeNav(desktop)) === JSON.stringify(['/current-patients']), 'Current Patients active navigation incorrect');
   await exactLink(desktop, portalUrl, 'Patient Portal');
   await exactLink(desktop, telehealthUrl, 'Direct telehealth');
@@ -288,15 +236,15 @@ try {
   await goto(desktop, '/medication-management');
   assert(JSON.stringify(await activeNav(desktop)) === JSON.stringify(['/medication-management']), 'Medication Management not sole current nav item');
   await goto(desktop, '/psychiatric-evaluation');
-  assert(JSON.stringify(await activeNav(desktop)) === JSON.stringify(['/services']), 'Psychiatric Evaluation did not keep Services current');
+  assert(JSON.stringify(await activeNav(desktop)) === JSON.stringify(['/psychiatric-evaluation']), 'Psychiatric Evaluation not sole current nav item');
   await goto(desktop, '/north-phoenix-psychiatric-care');
-  assert(JSON.stringify(await activeNav(desktop)) === JSON.stringify(['/services']), 'North Phoenix regional page did not keep Services current');
+  assert(JSON.stringify(await activeNav(desktop)) === JSON.stringify(['/north-phoenix-psychiatric-care']), 'North Phoenix regional page not sole current nav item');
   assert((await desktop.locator('body').innerText()).includes('Norterra'), 'North Phoenix regional page missing surrounding-area content');
   await exactLink(desktop, '/contact', 'North Phoenix regional Contact link');
   await localImagesLoad(desktop, 'desktop north phoenix');
   await noOverflow(desktop, 'desktop north phoenix');
   await goto(desktop, '/adhd');
-  assert(JSON.stringify(await activeNav(desktop)) === JSON.stringify(['/services']), 'Condition page did not keep Services current');
+  assert(JSON.stringify(await activeNav(desktop)) === JSON.stringify(['/adhd']), 'Condition page not sole current nav item');
   await publish('success', 'Active navigation and regional page passed', 'task2-navigation');
 
   await goto(desktop, '/about');
@@ -311,12 +259,12 @@ try {
   await noOverflow(desktop, 'desktop about');
   await publish('success', 'About photography/layout passed', 'task2-about');
 
-  for (const [path, assetPath] of conditionPhotography) {
+  for (const path of conditionRoutes) {
     await goto(desktop, path);
-    await heroUsesAsset(desktop, assetPath, `desktop ${path}`);
+    await conditionHero(desktop, `desktop ${path}`);
     await noOverflow(desktop, `desktop ${path}`);
   }
-  await publish('success', 'Condition photography passed', 'task3-condition-photography');
+  await publish('success', 'Condition page heroes passed', 'task3-condition-heroes');
 
   await goto(desktop, '/insurance-payment');
   await localImagesLoad(desktop, 'desktop insurance');
@@ -356,7 +304,7 @@ try {
   assert(await toggle.getAttribute('aria-expanded') === 'false', 'Mobile hamburger did not close');
   assert(!(await nav.evaluate((node) => node.classList.contains('open'))), 'Mobile nav stayed open');
   await noOverflow(mobile, 'mobile home');
-  await guidedHomepage(mobile, 'mobile guided homepage', 1);
+  await guidedHomepage(mobile, 'mobile homepage topics');
   await schedulerLifecycle(mobile, 'mobile scheduler', true);
   await publish('success', 'Mobile hamburger/scheduler passed', 'task2-mobile-home');
 
@@ -373,7 +321,7 @@ try {
   const fallbackContext = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 390, height: 844 } });
   const fallback = await fallbackContext.newPage();
   await goto(fallback, '/');
-  await guidedHomepage(fallback, 'no-JavaScript guided homepage', 1);
+  await guidedHomepage(fallback, 'no-JavaScript homepage topics');
   await noOverflow(fallback, 'no-JavaScript homepage');
   await fallbackContext.close();
 

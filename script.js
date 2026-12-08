@@ -1,11 +1,6 @@
-// The provider introduction lives intentionally on the About page. Keep a
-// graceful fallback if the owned video cannot be loaded by the browser.
-document.querySelectorAll('.provider-video-card .provider-intro-video').forEach((video) => {
-  const card = video.closest('.provider-video-card');
-  if (!card) return;
-  video.addEventListener('error', () => card.classList.add('video-unavailable'), { once: true });
-  video.addEventListener('loadeddata', () => card.classList.remove('video-unavailable'), { once: true });
-});
+// Back to Life Mental Health — shared site behavior.
+// Page content lives in the HTML; this file only adds metadata, navigation,
+// the scheduling dialog, and small interface enhancements.
 
 // Keep lightweight document fallbacks for utility pages such as the 404 page.
 if (!document.querySelector('link[rel="icon"]')) {
@@ -248,17 +243,6 @@ const header = document.querySelector('[data-header]');
 const menuToggle = document.querySelector('[data-menu-toggle]');
 const nav = document.querySelector('[data-nav]');
 
-// Give established patients a consistent, quiet portal entry point on every
-// full public page without duplicating another navigation system in the HTML.
-if (nav && !hasRouteLink(nav, '/current-patients')) {
-  const patientPortalLink = document.createElement('a');
-  patientPortalLink.href = '/current-patients';
-  patientPortalLink.textContent = 'Patient Portal';
-  patientPortalLink.setAttribute('data-patient-portal-link', '');
-  const bookingLink = nav.querySelector('a[href*="practiceKey="]');
-  nav.insertBefore(patientPortalLink, bookingLink || null);
-}
-
 const updateHeader = () => {
   if (!header) return;
   header.classList.toggle('scrolled', window.scrollY > 8);
@@ -286,7 +270,7 @@ if (menuToggle && nav) {
     if (event.key === 'Escape' && nav.classList.contains('open')) closeMenu({ returnFocus: true });
   });
   window.addEventListener('resize', () => {
-    if (window.innerWidth > 820 && nav.classList.contains('open')) closeMenu();
+    if (getComputedStyle(menuToggle).display === 'none' && nav.classList.contains('open')) closeMenu();
   });
 }
 
@@ -294,148 +278,23 @@ document.querySelectorAll('[data-year]').forEach((node) => {
   node.textContent = new Date().getFullYear();
 });
 
-// Keep social proof, regional access, current-patient access, and social-media
-// links available from the shared footer without duplicating markup everywhere.
-const googleReviewsUrl = 'https://www.google.com/maps/search/?api=1&query=Back%20to%20Life%20Mental%20Health%2C%20Anthem%20AZ&query_place_id=ChIJa6pXTtlxK4cRDzcak9fsa_s';
-const facebookUrl = 'https://www.facebook.com/profile.php?id=61552499436523';
-const instagramUrl = 'https://www.instagram.com/backtolifementalhealth/';
-const linkedinCompanyUrl = 'https://www.linkedin.com/company/103752686/';
-document.querySelectorAll('.site-footer .footer-grid').forEach((footerGrid) => {
-  const contactColumn = footerGrid.querySelector('a[href^="mailto:"]')?.closest('div');
-  if (!contactColumn) return;
 
-  const footerBrandCopy = footerGrid.querySelector('.footer-brand p');
-  if (footerBrandCopy) {
-    footerBrandCopy.textContent = 'Independent psychiatric care for Anthem, North Phoenix, and the North Valley, with telehealth throughout Arizona.';
-  }
-
-  const exploreColumn = [...footerGrid.children].find((column) => column.querySelector('h3')?.textContent?.trim() === 'Explore');
-  if (exploreColumn && !hasRouteLink(exploreColumn, '/north-phoenix-psychiatric-care')) {
-    const localCareLink = document.createElement('a');
-    localCareLink.href = '/north-phoenix-psychiatric-care';
-    localCareLink.textContent = 'North Phoenix & North Valley';
-    const servicesLink = [...exploreColumn.querySelectorAll('a[href]')].find((link) => normalizeRoute(link.getAttribute('href')) === '/services');
-    if (servicesLink) servicesLink.insertAdjacentElement('afterend', localCareLink);
-    else exploreColumn.prepend(localCareLink);
-  }
-
-  if (exploreColumn && !hasRouteLink(exploreColumn, '/current-patients')) {
-    const currentPatientsLink = document.createElement('a');
-    currentPatientsLink.href = '/current-patients';
-    currentPatientsLink.textContent = 'Current Patients';
-    const newPatientsLink = [...exploreColumn.querySelectorAll('a[href]')].find((link) => normalizeRoute(link.getAttribute('href')) === '/new-patients');
-    if (newPatientsLink) newPatientsLink.insertAdjacentElement('afterend', currentPatientsLink);
-    else exploreColumn.appendChild(currentPatientsLink);
-  }
-
-  if (!contactColumn.querySelector('[data-google-reviews-link]')) {
-    const reviewsLink = document.createElement('a');
-    reviewsLink.href = googleReviewsUrl;
-    reviewsLink.target = '_blank';
-    reviewsLink.rel = 'noopener noreferrer';
-    reviewsLink.textContent = 'Google Reviews';
-    reviewsLink.setAttribute('data-google-reviews-link', '');
-    contactColumn.appendChild(reviewsLink);
-  }
-
-  if (!contactColumn.querySelector('[data-facebook-link]')) {
-    const facebookLink = document.createElement('a');
-    facebookLink.href = facebookUrl;
-    facebookLink.target = '_blank';
-    facebookLink.rel = 'noopener noreferrer';
-    facebookLink.textContent = 'Facebook';
-    facebookLink.setAttribute('data-facebook-link', '');
-    contactColumn.appendChild(facebookLink);
-
-  if (!contactColumn.querySelector('[data-instagram-link]')) {
-    const instagramLink = document.createElement('a');
-    instagramLink.href = instagramUrl;
-    instagramLink.target = '_blank';
-    instagramLink.rel = 'noopener noreferrer';
-    instagramLink.textContent = 'Instagram';
-    instagramLink.setAttribute('data-instagram-link', '');
-    contactColumn.appendChild(instagramLink);
-  }
-
-  if (!contactColumn.querySelector('[data-linkedin-company-link]')) {
-    const linkedinLink = document.createElement('a');
-    linkedinLink.href = linkedinCompanyUrl;
-    linkedinLink.target = '_blank';
-    linkedinLink.rel = 'noopener noreferrer';
-    linkedinLink.textContent = 'LinkedIn';
-    linkedinLink.setAttribute('data-linkedin-company-link', '');
-    contactColumn.appendChild(linkedinLink);
-  }
-  }
-});
-
-document.querySelectorAll('a[href="services.html#medication-management"], a[href="/services#medication-management"], a[href="#medication-management"]').forEach((link) => {
-  if (link.textContent.toLowerCase().includes('medication')) link.setAttribute('href', '/medication-management');
-});
-
-const conditionRoutes = {
-  'Anxiety': '/anxiety',
-  'Anxiety disorders': '/anxiety',
-  'Depression': '/depression',
-  'ADHD': '/adhd',
-  'PTSD': '/ptsd',
-  'PTSD and trauma-related symptoms': '/ptsd',
-  'OCD': '/ocd',
-  'Obsessive-compulsive disorder': '/ocd',
-  'Bipolar Disorder': '/bipolar',
-  'Bipolar disorder': '/bipolar',
-  'Grief & Loss': '/grief-loss',
-  'Grief and loss': '/grief-loss',
-  'Life Transitions': '/life-transitions',
-  'Life transitions and adjustment concerns': '/life-transitions'
-};
-
-const conditionPageRoutes = new Set([
-  '/anxiety',
-  '/depression',
-  '/adhd',
-  '/ptsd',
-  '/ocd',
-  '/bipolar',
-  '/grief-loss',
-  '/life-transitions'
-]);
-
-document.querySelectorAll('.condition-card').forEach((card) => {
-  const label = card.querySelector('strong')?.textContent?.trim();
-  if (label && conditionRoutes[label]) card.setAttribute('href', conditionRoutes[label]);
-});
-
-document.querySelectorAll('.simple-list').forEach((list) => {
-  [...list.children].forEach((item) => {
-    if (item.tagName === 'A') return;
-    const label = item.textContent.trim();
-    const route = conditionRoutes[label];
-    if (!route) return;
-    const link = document.createElement('a');
-    link.href = route;
-    link.textContent = label;
-    link.className = 'simple-list-link';
-    item.replaceWith(link);
+// Dropdown menus in the primary navigation: close on outside click or Escape.
+if (nav) {
+  document.addEventListener('click', (event) => {
+    nav.querySelectorAll('.nav-group[open]').forEach((group) => {
+      if (!group.contains(event.target)) group.open = false;
+    });
   });
-});
-
-// Keep the patient-resource subnavigation consistent across the journey pages.
-document.querySelectorAll('.journey-nav-inner').forEach((journeyNav) => {
-  if (!hasRouteLink(journeyNav, '/current-patients')) {
-    const currentPatientsLink = document.createElement('a');
-    currentPatientsLink.href = '/current-patients';
-    currentPatientsLink.textContent = 'Current Patients';
-    const newPatientsLink = [...journeyNav.querySelectorAll('a[href]')].find((link) => normalizeRoute(link.getAttribute('href')) === '/new-patients');
-    if (newPatientsLink) newPatientsLink.insertAdjacentElement('afterend', currentPatientsLink);
-    else journeyNav.prepend(currentPatientsLink);
-  }
-
-  journeyNav.querySelectorAll('a').forEach((link) => {
-    link.removeAttribute('aria-current');
-    if (normalizeRoute(link.getAttribute('href')) === currentRoute) link.setAttribute('aria-current', 'page');
+  nav.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape') return;
+    const openGroup = nav.querySelector('.nav-group[open]');
+    if (!openGroup) return;
+    event.stopPropagation();
+    openGroup.open = false;
+    openGroup.querySelector('summary')?.focus();
   });
-});
+}
 
 // Mobile visitors get persistent access to the two highest-value actions while
 // desktop keeps the quieter editorial layout. This is navigation behavior, not
@@ -591,78 +450,6 @@ if (canShowSchedulingWidget && !document.querySelector('[data-scheduler-launcher
     }, { threshold: 0.02 });
     footerObserver.observe(siteFooter);
   }
-}
-
-// Give the homepage a practical patient-journey entry point without turning it
-// into another long information page.
-if (currentRoute === '/' && !document.querySelector('[data-patient-resources]')) {
-  const insuranceSection = document.querySelector('.insurance-section');
-  if (insuranceSection) {
-    const resources = document.createElement('section');
-    resources.className = 'section section-soft';
-    resources.setAttribute('data-patient-resources', '');
-    resources.innerHTML = `
-      <div class="container">
-        <div class="section-heading reveal">
-          <span class="eyebrow">Plan your visit</span>
-          <h2>The practical stuff, without the scavenger hunt.</h2>
-          <p>What happens first, how current patients stay connected, how insurance works, and the questions people usually ask.</p>
-        </div>
-        <div class="condition-grid">
-          <a class="condition-card reveal" href="/new-patients"><span>Start here</span><strong>New Patients</strong><p>From scheduling through your first treatment plan.</p></a>
-          <a class="condition-card reveal" href="/current-patients"><span>Already established?</span><strong>Current Patients</strong><p>Portal access, secure messages, records, and account help.</p></a>
-          <a class="condition-card reveal" href="/insurance-payment"><span>Coverage</span><strong>Insurance & Payment</strong><p>Current plans, private pay, and benefit questions.</p></a>
-          <a class="condition-card reveal" href="/faq"><span>Quick answers</span><strong>FAQs</strong><p>Appointments, medication, insurance, and follow-up.</p></a>
-        </div>
-      </div>`;
-    insuranceSection.insertAdjacentElement('afterend', resources);
-  }
-}
-
-// Condition pages share a practical bridge between education and FAQs.
-if (conditionPageRoutes.has(currentRoute)) {
-  const articleMain = document.querySelector('.article-main');
-  const faqSection = [...document.querySelectorAll('.article-main > .article-section')].find((section) =>
-    section.querySelector('.eyebrow')?.textContent?.trim().toLowerCase().includes('frequently asked')
-  );
-
-  if (articleMain && faqSection && !articleMain.querySelector('[data-condition-next-step]')) {
-    const nextStep = document.createElement('section');
-    nextStep.className = 'article-section condition-next-step reveal';
-    nextStep.setAttribute('data-condition-next-step', '');
-    nextStep.innerHTML = `
-      <span class="eyebrow">What happens next</span>
-      <h2>The goal is a clearer understanding of the plan.</h2>
-      <p>The goal of an evaluation is not simply to attach a label. It is to understand the pattern, discuss reasonable options, and decide what should be watched over time.</p>
-      <div class="next-step-grid">
-        <div class="next-step-card"><span>01 / Understand</span><strong>Build the picture</strong><p>Symptoms, history, function, sleep, medical factors, previous treatment, and your goals are considered together.</p></div>
-        <div class="next-step-card"><span>02 / Decide</span><strong>Review the options</strong><p>Recommendations include the reasoning, likely benefits, tradeoffs, alternatives, and what would change the plan.</p></div>
-        <div class="next-step-card"><span>03 / Follow</span><strong>See what changes</strong><p>Follow-up focuses on response, side effects, functioning, new information, and whether treatment still fits.</p></div>
-      </div>
-      <div class="condition-next-links"><a href="/new-patients">What starting care looks like →</a><a href="/medication-management">How medication management works →</a></div>`;
-    faqSection.insertAdjacentElement('beforebegin', nextStep);
-  }
-}
-
-if (nav) {
-  const contentPageRoutes = new Set([
-    ...conditionPageRoutes,
-    '/psychiatric-evaluation',
-    '/north-phoenix-psychiatric-care',
-    '/medication-management'
-  ]);
-  const patientPages = new Set(['/new-patients', '/insurance-payment', '/telehealth', '/faq']);
-  const navLinks = [...nav.querySelectorAll('a')];
-  const hasExactCurrentLink = navLinks.some((link) => normalizeRoute(link.getAttribute('href')) === currentRoute);
-
-  navLinks.forEach((link) => {
-    link.removeAttribute('aria-current');
-    const hrefRoute = normalizeRoute(link.getAttribute('href'));
-    const isCurrent = hrefRoute === currentRoute ||
-      (!hasExactCurrentLink && contentPageRoutes.has(currentRoute) && hrefRoute === '/services') ||
-      (!hasExactCurrentLink && patientPages.has(currentRoute) && hrefRoute === '/new-patients');
-    if (isCurrent) link.setAttribute('aria-current', 'page');
-  });
 }
 
 const revealItems = document.querySelectorAll('.reveal');

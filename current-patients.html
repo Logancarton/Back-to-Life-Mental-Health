@@ -13,319 +13,239 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="content-pages.css">
-  <link rel="stylesheet" href="journey-pages.css">
-  <link rel="stylesheet" href="current-patients.css">
-  <link rel="stylesheet" href="enhancements.css">
   <script defer src="script.js"></script>
 </head>
 <body>
-<a class="skip-link" href="#main">Skip to content</a>
-<header class="site-header" data-header>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header" data-header>
   <div class="container nav-wrap">
-    <a class="brand brand-logo-link" href="index.html" aria-label="Back to Life Mental Health home"><img class="brand-logo-image" src="assets/images/btlmh-logo.webp" alt="Back to Life Mental Health" width="600" height="160"></a>
+    <a class="brand-logo-link" href="index.html" aria-label="Back to Life Mental Health home"><img class="brand-logo-image" src="assets/images/btlmh-logo.webp" alt="Back to Life Mental Health" width="600" height="160"></a>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-menu-toggle><span></span><span></span><span></span><span class="sr-only">Toggle navigation</span></button>
-    <nav class="site-nav" id="site-nav" data-nav aria-label="Primary navigation">
+    <nav class="site-nav" id="site-nav" aria-label="Primary navigation" data-nav data-patient-navigation>
       <a href="index.html">Home</a>
-      <a href="services.html">Services</a>
-      <a href="medication-management.html">Medication Management</a>
-      <a href="new-patients.html">New Patients</a>
-      <a href="about.html">About Us</a>
+      <details class="nav-group" name="site-navigation">
+        <summary>Services</summary>
+        <ul class="nav-menu" role="list">
+          <li><a href="services.html">Services overview</a></li>
+          <li><a href="psychiatric-evaluation.html">Psychiatric evaluation</a></li>
+          <li><a href="medication-management.html">Medication management</a></li>
+          <li><a href="telehealth.html">Telehealth</a></li>
+        </ul>
+      </details>
+      <details class="nav-group" name="site-navigation">
+        <summary>Conditions</summary>
+        <ul class="nav-menu nav-menu-wide" role="list">
+          <li><a href="anxiety.html">Anxiety</a></li>
+          <li><a href="depression.html">Depression</a></li>
+          <li><a href="adhd.html">ADHD</a></li>
+          <li><a href="ptsd.html">PTSD</a></li>
+          <li><a href="ocd.html">OCD</a></li>
+          <li><a href="bipolar.html">Bipolar disorder</a></li>
+          <li><a href="grief-loss.html">Grief &amp; loss</a></li>
+          <li><a href="life-transitions.html">Life transitions</a></li>
+        </ul>
+      </details>
+      <details class="nav-group" name="site-navigation">
+        <summary>About Us</summary>
+        <ul class="nav-menu" role="list">
+          <li><a href="about.html">About the practice</a></li>
+          <li><a href="north-phoenix-psychiatric-care.html">North Phoenix &amp; North Valley</a></li>
+          <li><a href="faq.html">Frequently asked questions</a></li>
+        </ul>
+      </details>
       <a href="contact.html">Contact</a>
-      <a href="current-patients.html" aria-current="page">Patient Portal</a>
-      <a class="button button-small" href="https://d2oe0ra32qx05a.cloudfront.net/?practiceKey=k_1_108034" target="_blank" rel="noopener">Book Appointment</a>
+      <a href="insurance-payment.html">Insurance &amp; Private Pay</a>
+      <a href="new-patients.html">New Patients</a>
+      <details class="nav-group nav-group-end" name="site-navigation">
+        <summary class="is-current">Current Patients</summary>
+        <ul class="nav-menu" role="list">
+          <li><a href="current-patients.html" aria-current="page">Patient resources</a></li>
+          <li><a href="https://portal.kareo.com/" target="_blank" rel="noopener">Patient portal <span aria-hidden="true">&nbsp;↗</span></a></li>
+          <li><a href="https://telehealth.kareo.com/lcarton" target="_blank" rel="noopener">Join a telehealth visit <span aria-hidden="true">&nbsp;↗</span></a></li>
+          <li><a href="current-patients.html#secure-message">Message your provider</a></li>
+        </ul>
+      </details>
     </nav>
   </div>
 </header>
+  <main id="main">
+<section class="page-hero" aria-labelledby="page-heading">
+  <div class="container page-hero-grid">
+    <div>
+      <span class="eyebrow">Current patients</span>
+      <h1 id="page-heading">Everything you need <em>between visits.</em></h1>
+      <p class="lead">Your patient portal, telehealth visits, and secure messages all run through Tebra, which keeps your health information private and separate from this public website.</p>
 
-<main id="main">
-  <section class="journey-hero current-patient-hero">
-    <div class="container journey-hero-grid">
-      <div class="reveal">
-        <span class="eyebrow">Current patients</span>
-        <h1>Everything you need between appointments.</h1>
-        <p>Use this page for secure portal access, telehealth visits, messages, visit preparation, forms, records, billing tools, and account help. Private health information and account credentials stay inside Tebra rather than on the public Back to Life Mental Health website.</p>
-        <div class="hero-actions">
-          <a class="button portal-primary-button" href="https://portal.kareo.com/" target="_blank" rel="noopener noreferrer">Open Tebra Patient Portal</a>
-          <a class="text-link" href="#login-help">Can't sign in? Get help <span aria-hidden="true">→</span></a>
-        </div>
-        <p class="portal-provider-note">Tebra opens in a new tab so your secure account and visit remain separate from this public website.</p>
-      </div>
-      <aside class="journey-summary-card reveal">
-        <span class="eyebrow">At a glance</span>
-        <h2>Your secure connection to care.</h2>
-        <div class="summary-list summary-link-list">
-          <a href="https://portal.kareo.com/" target="_blank" rel="noopener noreferrer"><span>Portal login</span><strong>Your email + password</strong></a>
-          <a href="#login-help"><span>Can't sign in?</span><strong>Login + password help below</strong></a>
-          <a href="#secure-message"><span>Treatment questions</span><strong>Secure portal message</strong></a>
-          <a href="https://telehealth.kareo.com/lcarton" target="_blank" rel="noopener noreferrer"><span>Telehealth</span><strong>Direct Tebra visit room</strong></a>
-          <a href="#portal-features"><span>Records + billing</span><strong>Available portal tools</strong></a>
-        </div>
-      </aside>
     </div>
-  </section>
-
-  <nav class="journey-nav" aria-label="Patient resources">
-    <div class="container journey-nav-inner">
-      <a href="new-patients.html">New Patients</a>
-      <a aria-current="page" href="current-patients.html">Current Patients</a>
-      <a href="insurance-payment.html">Insurance &amp; Payment</a>
-      <a href="telehealth.html">Telehealth</a>
-      <a href="faq.html">FAQs</a>
+    <div class="page-hero-aside" id="patient-tools">
+      <h2>Quick access</h2>
+      <div class="actions">
+        <a class="button" href="https://portal.kareo.com/" target="_blank" rel="noopener">Open Patient Portal <span aria-hidden="true">↗</span></a>
+        <a class="button button-outline" href="https://telehealth.kareo.com/lcarton" target="_blank" rel="noopener">Join Telehealth Visit <span aria-hidden="true">↗</span></a>
+      </div>
+      <p>Sign in with the email address on your portal account. First telehealth visit? <a class="inline-link" href="telehealth.html#join">See how joining works</a>.</p>
     </div>
-  </nav>
-
-  <section class="journey-section" id="patient-tools">
-    <div class="container">
-      <div class="journey-heading reveal">
-        <span class="eyebrow">Quick access</span>
-        <h2>Choose what you need to do.</h2>
-        <p>Back to Life Mental Health provides the guide. Tebra handles secure authentication, clinical messages, telehealth, records, and other protected information.</p>
-      </div>
-      <div class="portal-action-grid">
-        <article class="portal-action-card portal-action-primary reveal">
-          <div class="portal-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 10V7a5 5 0 0 1 10 0v3M5 10h14v11H5z"/><path d="M12 14v3"/></svg></div>
-          <span class="portal-card-kicker">Secure account</span>
-          <h3>Patient Portal</h3>
-          <p>Tebra does not use a separate patient username. Sign in with the email address associated with your portal account and your password.</p>
-          <a class="button button-light" href="https://portal.kareo.com/" target="_blank" rel="noopener noreferrer">Open Patient Portal</a>
-        </article>
-
-        <article class="portal-action-card reveal">
-          <div class="portal-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h16v12H8l-4 3z"/><path d="M8 9h8M8 13h5"/></svg></div>
-          <span class="portal-card-kicker">Private communication</span>
-          <h3>Message Your Provider</h3>
-          <p>Use Tebra secure messaging for medication, treatment, documents, or other information you would not want sent through ordinary email.</p>
-          <a class="portal-card-link" href="#secure-message">See messaging steps <span aria-hidden="true">→</span></a>
-        </article>
-
-        <article class="portal-action-card portal-action-telehealth reveal">
-          <div class="portal-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="14" height="14" rx="2"/><path d="m17 10 4-2v8l-4-2z"/></svg></div>
-          <span class="portal-card-kicker">Virtual appointment</span>
-          <h3>Join Telehealth Visit</h3>
-          <p>Already scheduled for a virtual appointment? Open the secure Tebra Telehealth room for Back to Life Mental Health at visit time.</p>
-          <a class="button" href="https://telehealth.kareo.com/lcarton" target="_blank" rel="noopener noreferrer">Join Telehealth Visit</a>
-        </article>
-
-        <article class="portal-action-card reveal">
-          <div class="portal-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 3v3M17 3v3M4 8h16v12H4z"/><path d="M8 12h3M8 16h6"/></svg></div>
-          <span class="portal-card-kicker">Before your visit</span>
-          <h3>Forms &amp; Appointment Help</h3>
-          <p>Learn where Tebra forms arrive and how appointment reminders can provide reschedule or cancellation options when those features are enabled.</p>
-          <a class="portal-card-link" href="#visit-prep">Prepare or change a visit <span aria-hidden="true">→</span></a>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section class="journey-section soft" id="telehealth-visit">
-    <div class="container">
-      <div class="portal-telehealth-band reveal">
-        <div class="portal-telehealth-copy">
-          <span class="eyebrow">Telehealth appointment</span>
-          <h2>Joining your virtual visit should be simple.</h2>
-          <p>Back to Life Mental Health uses a secure Tebra Telehealth room for virtual visits. At your scheduled appointment time, use the direct button below. Your Tebra reminder may also include the same visit link.</p>
-          <div class="portal-telehealth-actions">
-            <a class="button" href="https://telehealth.kareo.com/lcarton" target="_blank" rel="noopener noreferrer">Join Telehealth Visit</a>
-            <a class="button button-outline-ink" href="telehealth.html">Telehealth Visit Tips</a>
-            <a class="button button-outline-ink" href="tel:+14803138583">Need Help? Call Us</a>
-          </div>
-        </div>
-        <div class="portal-telehealth-steps" aria-label="Telehealth joining steps">
-          <div><span>01</span><strong>Open the secure room</strong><p>Use the Join Telehealth Visit button on this page or the link in your Tebra reminder.</p></div>
-          <div><span>02</span><strong>Enter your name</strong><p>Follow Tebra's on-screen prompts to identify yourself for the scheduled visit.</p></div>
-          <div><span>03</span><strong>Allow camera + microphone</strong><p>Follow the browser prompts and check that you can see and hear clearly.</p></div>
-          <div><span>04</span><strong>Enter the waiting room</strong><p>Follow the on-screen instructions and wait for the provider to begin the visit.</p></div>
-        </div>
-      </div>
-      <p class="portal-config-note reveal"><strong>Use this link for scheduled visits only:</strong> the button opens the verified Back to Life Mental Health Tebra Telehealth room in a new tab. Routine telehealth is not an emergency service.</p>
-    </div>
-  </section>
-
-  <section class="journey-section" id="visit-prep">
-    <div class="container">
-      <div class="journey-heading reveal">
-        <span class="eyebrow">Before your next visit</span>
-        <h2>Forms and appointment changes, without the guesswork.</h2>
-        <p>Tebra can send patient-specific forms and appointment-management links by email or text. Those links belong to the individual patient and should not be replaced by a generic public form.</p>
-      </div>
-      <div class="portal-tool-grid">
-        <article class="portal-tool-card reveal">
-          <span class="portal-tool-number">01</span>
-          <h3>Complete requested forms</h3>
-          <p>When Back to Life Mental Health sends intake or update forms through Tebra, open the secure invitation from your email or text message and complete the requested information online.</p>
-          <ul class="portal-mini-list">
-            <li>Demographics and emergency contact information</li>
-            <li>Medication, allergy, and medical-history updates</li>
-            <li>Consent or custom practice forms</li>
-            <li>Screening questionnaires when requested</li>
-          </ul>
-          <p class="portal-small-note">If you expected forms but did not receive them, call the office rather than sending clinical information through ordinary email.</p>
-        </article>
-
-        <article class="portal-tool-card portal-tool-card-soft reveal">
-          <span class="portal-tool-number">02</span>
-          <h3>Reschedule or cancel when available</h3>
-          <p>If online appointment management is enabled for your visit, your Tebra email or SMS reminder can contain a link to reschedule or cancel.</p>
-          <ul class="portal-mini-list">
-            <li>Open the most recent appointment reminder.</li>
-            <li>Choose the manage, reschedule, or cancellation option shown.</li>
-            <li>A reschedule request may still require confirmation by Back to Life Mental Health.</li>
-          </ul>
-          <a class="button" href="tel:+14803138583">Call for Scheduling Help</a>
-        </article>
-
-        <article class="portal-tool-card reveal">
-          <span class="portal-tool-number">03</span>
-          <h3>Keep visit information handy</h3>
-          <p>Before medication-management visits, have important changes ready so appointment time can focus on your care.</p>
-          <ul class="portal-mini-list">
-            <li>Current medications and supplements</li>
-            <li>Side effects or meaningful changes since the last visit</li>
-            <li>Requested blood pressure, heart rate, weight, or labs</li>
-            <li>Questions you want to make sure are addressed</li>
-          </ul>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section class="journey-section soft" id="secure-message">
-    <div class="container">
-      <div class="journey-heading reveal">
-        <span class="eyebrow">Secure messaging</span>
-        <h2>How to message your provider through Tebra.</h2>
-        <p>Secure messages stay within the Patient Portal instead of traveling through standard email or text messaging.</p>
-      </div>
-      <div class="step-cards">
-        <article class="step-card reveal"><span>01 / Sign in</span><h3>Open your portal</h3><p>Go to the Tebra Patient Portal and sign in with your account email and password.</p></article>
-        <article class="step-card reveal"><span>02 / Messages</span><h3>Open Messages</h3><p>From the portal dashboard, choose View Messages to see your inbox and sent messages.</p></article>
-        <article class="step-card reveal"><span>03 / Compose</span><h3>Choose New Message</h3><p>Select the provider, add a subject, and write your message. Tebra also allows an image or document attachment up to 10 MB.</p></article>
-        <article class="step-card reveal"><span>04 / Send</span><h3>Send Secure Message</h3><p>Review the message and choose Send Secure Message. It is delivered to the provider's Tebra Message Center.</p></article>
-      </div>
-      <div class="portal-inline-action reveal"><strong>Ready to send a secure message?</strong><span>Sign in first, then choose Messages.</span><a class="button" href="https://portal.kareo.com/" target="_blank" rel="noopener noreferrer">Open Tebra</a></div>
-    </div>
-  </section>
-
-  <section class="journey-section" id="login-help">
-    <div class="container">
-      <div class="journey-heading reveal">
-        <span class="eyebrow">Portal login help</span>
-        <h2>Don't know your login or can't remember your password?</h2>
-        <p>Tebra uses your email address as the Patient Portal login—there is no separate patient username. Back to Life Mental Health can help identify the portal-access problem, but the practice cannot see or retrieve your password.</p>
-      </div>
-      <div class="portal-help-grid">
-        <article class="portal-help-card portal-help-soft reveal">
-          <span class="portal-card-kicker">Don't know your username?</span>
-          <h3>Your login is your email address.</h3>
-          <p>The email address associated with your Tebra Patient Portal account is your login. If you are unsure which email was used, call Back to Life Mental Health.</p>
-          <ol class="portal-steps">
-            <li>Call the office at <strong>480-313-8583</strong>.</li>
-            <li>After identity verification, the office can review your Patient Portal status and the email associated with your record.</li>
-            <li>If an already-activated portal needs its login email changed, additional Tebra assistance may be required.</li>
-          </ol>
-          <a class="button" href="tel:+14803138583">Call for Login Help</a>
-        </article>
-
-        <article class="portal-help-card reveal">
-          <span class="portal-card-kicker">Forgot your password?</span>
-          <h3>Reset it directly through Tebra.</h3>
-          <ol class="portal-steps">
-            <li>Open the Tebra Patient Portal.</li>
-            <li>Select <strong>Forgot your password?</strong></li>
-            <li>Enter the email address associated with your portal account and choose <strong>Reset password</strong>.</li>
-            <li>Open Tebra's reset email and use the temporary password provided.</li>
-            <li>Choose <strong>Create New Password Now</strong>, then set a new password for future sign-ins.</li>
-          </ol>
-          <p class="portal-small-note">Password resets require access to the email inbox associated with the portal account.</p>
-          <a class="button" href="https://portal.kareo.com/" target="_blank" rel="noopener noreferrer">Reset Through Tebra</a>
-        </article>
-
-        <article class="portal-help-card portal-help-dark reveal">
-          <span class="portal-card-kicker">Don't have an account?</span>
-          <h3>We can send or resend your invitation.</h3>
-          <p>Patient Portal access begins with an invitation from Back to Life Mental Health. The invitation contains a <strong>Get Started</strong> link.</p>
-          <ol class="portal-steps">
-            <li>Open the Tebra invitation email and choose <strong>Get Started</strong>.</li>
-            <li>Your invited email address is filled in automatically.</li>
-            <li>Create your own password and enter your date of birth to activate the account.</li>
-          </ol>
-          <p class="portal-small-note">If you never received the invitation, it expired, or you are not sure whether your account was activated, call the office and we can review the portal status and resend the invitation when appropriate.</p>
-          <a class="button button-light" href="tel:+14803138583">Call 480-313-8583</a>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section class="journey-section soft" id="portal-features">
-    <div class="container">
-      <div class="journey-heading reveal">
-        <span class="eyebrow">Inside your portal</span>
-        <h2>Records, receipts, payments, and authorized access.</h2>
-        <p>Available features depend on the practice's Tebra settings, but the Patient Portal can bring several common administrative tasks into one secure place.</p>
-      </div>
-      <div class="portal-feature-grid">
-        <article class="portal-feature-card reveal">
-          <span class="portal-card-kicker">Health records</span>
-          <h3>Review or share your record</h3>
-          <p>Use Health Records to review available medications, problems, allergies, vitals, and lab information. Tebra also provides Actions for downloading a summary of care or sending it to another clinician.</p>
-          <a class="portal-card-link" href="https://portal.kareo.com/" target="_blank" rel="noopener noreferrer">Open Health Records <span aria-hidden="true">→</span></a>
-        </article>
-        <article class="portal-feature-card reveal">
-          <span class="portal-card-kicker">Documents</span>
-          <h3>Find shared documents</h3>
-          <p>Use Documents to review items shared through Tebra, such as treatment plans, patient education, or uploaded documents that are available to your account.</p>
-          <a class="portal-card-link" href="https://portal.kareo.com/" target="_blank" rel="noopener noreferrer">Open Patient Portal <span aria-hidden="true">→</span></a>
-        </article>
-        <article class="portal-feature-card reveal">
-          <span class="portal-card-kicker">Billing</span>
-          <h3>Pay a bill or get a receipt</h3>
-          <p>If payments and itemized receipts are enabled for your account, the portal can show balances, bill details, previous portal payments, and downloadable itemized receipts.</p>
-          <a class="portal-card-link" href="https://portal.kareo.com/" target="_blank" rel="noopener noreferrer">Open Billing Tools <span aria-hidden="true">→</span></a>
-        </article>
-        <article class="portal-feature-card portal-feature-card-dark reveal">
-          <span class="portal-card-kicker">Parents + family</span>
-          <h3>Use authorized guest access</h3>
-          <p>Tebra can let a patient invite an authorized guest to permitted parts of the account without sharing the patient's password. This can be useful for parents, caregivers, or other trusted family support.</p>
-          <p class="portal-small-note">For adolescent patients approaching adulthood, portal ownership and family access may need to be updated as the patient turns 18.</p>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section class="journey-section">
-    <div class="container">
-      <div class="portal-security-band reveal">
-        <div class="portal-security-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 4.5 6v5c0 4.7 3.1 8.1 7.5 10 4.4-1.9 7.5-5.3 7.5-10V6z"/><path d="m9 12 2 2 4-5"/></svg></div>
-        <div><span class="eyebrow">Use the right channel</span><h2>Keep clinical information in the secure portal.</h2><p>For medication questions, treatment information, or sensitive documents, use Tebra secure messaging. Ordinary email and standard text messaging should not be used to send protected health information. For scheduling questions, call the office or use online scheduling.</p><p class="portal-urgent-note">The Patient Portal and routine telehealth links are not emergency services. If you are in immediate danger or have an emergency, call 911 or go to the nearest emergency department.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="journey-section soft">
-    <div class="container page-crosslinks">
-      <a class="crosslink-card reveal" href="telehealth.html"><span>Virtual visits</span><h3>Telehealth</h3><p>Prepare your space, device, information, and requested monitoring before a virtual appointment.</p></a>
-      <a class="crosslink-card reveal" href="faq.html"><span>Quick answers</span><h3>Frequently Asked Questions</h3><p>Appointments, medication management, insurance, telehealth, and follow-up.</p></a>
-      <a class="crosslink-card reveal" href="contact.html"><span>Need the office?</span><h3>Contact Back to Life Mental Health</h3><p>Phone, office location, email, fax, and directions.</p></a>
-    </div>
-  </section>
-
-  <section class="cta-section" style="padding-top:90px">
-    <div class="container cta-card reveal">
-      <div><span class="eyebrow light">Current patient access</span><h2>Your secure care tools are one click away.</h2><p>Open the Tebra Patient Portal for secure messages and records, or join your scheduled Tebra Telehealth visit directly.</p></div>
-      <div class="cta-actions"><a class="button button-light" href="https://telehealth.kareo.com/lcarton" target="_blank" rel="noopener noreferrer">Join Telehealth Visit</a><a class="button button-outline-light" href="https://portal.kareo.com/" target="_blank" rel="noopener noreferrer">Open Patient Portal</a></div>
-    </div>
-  </section>
-</main>
-
-<footer class="site-footer">
-  <div class="container footer-grid">
-    <div class="footer-brand"><a class="brand brand-footer brand-logo-link" href="index.html"><img class="brand-logo-image" src="assets/images/btlmh-logo.webp" alt="Back to Life Mental Health" width="600" height="160" loading="lazy" decoding="async"></a><p>Independent psychiatric care in Anthem with telehealth available throughout Arizona.</p></div>
-    <div><h3>Explore</h3><a href="index.html">Home</a><a href="services.html">Services Overview</a><a href="medication-management.html">Medication Management</a><a href="new-patients.html">New Patients</a><a href="current-patients.html">Current Patients</a><a href="insurance-payment.html">Insurance &amp; Payment</a><a href="telehealth.html">Telehealth</a><a href="faq.html">FAQs</a><a href="about.html">About Us</a><a href="contact.html">Contact Us</a><a href="privacy.html">Privacy Policy</a></div>
-    <div class="footer-conditions"><h3>Conditions</h3><a href="anxiety.html">Anxiety</a><a href="depression.html">Depression</a><a href="adhd.html">ADHD</a><a href="ptsd.html">PTSD</a><a href="ocd.html">OCD</a><a href="bipolar.html">Bipolar Disorder</a><a href="grief-loss.html">Grief &amp; Loss</a><a href="life-transitions.html">Life Transitions</a></div>
-    <div><h3>Contact</h3><a href="https://portal.kareo.com/" target="_blank" rel="noopener noreferrer">Tebra Patient Portal</a><a href="https://telehealth.kareo.com/lcarton" target="_blank" rel="noopener noreferrer">Join Telehealth Visit</a><a href="https://d2oe0ra32qx05a.cloudfront.net/?practiceKey=k_1_108034" target="_blank" rel="noopener">Schedule an appointment</a><a href="tel:+14803138583">(480) 313-8583</a><a href="mailto:Admin@BTLMH.com">Admin@BTLMH.com</a><span>Fax: (949) 703-7732</span><span class="footer-hours">Office hours: Mon&ndash;Thu, 8am&ndash;5pm</span><p>41810 N Venture Dr<br>Bldg C, Ste C122<br>Anthem, AZ 85086</p></div>
+    <ul class="jump-links jump-links-row" role="list" aria-label="On this page">
+      <li><a href="#secure-message">Message your provider</a></li>
+      <li><a href="#login-help">Login help</a></li>
+      <li><a href="#visit-prep">Forms &amp; appointments</a></li>
+      <li><a href="#portal-features">Records &amp; billing</a></li>
+    </ul>
   </div>
-  <div class="container footer-bottom"><span>© <span data-year></span> Back to Life Mental Health LLC</span><span>By appointment only • Anthem, Arizona</span></div>
+</section>
+
+<section class="section" id="secure-message" aria-labelledby="message-heading">
+  <div class="container split">
+    <div class="section-head">
+      <span class="eyebrow">Secure messaging</span>
+      <h2 id="message-heading">Message your provider.</h2>
+      <p class="lead">Use portal messages for medication, treatment, or documents: anything you wouldn’t send by ordinary email or text.</p>
+      <p class="note">For scheduling questions, call the office. Portal messages are not monitored for emergencies.</p>
+    </div>
+    <ol class="steps">
+      <li><div><h3>Open your portal</h3><p>Go to the <a href="https://portal.kareo.com/" target="_blank" rel="noopener">Tebra Patient Portal</a> and sign in with your account email and password.</p></div></li>
+      <li><div><h3>Open Messages</h3><p>From the dashboard, choose <strong>View Messages</strong> to see your inbox and sent messages.</p></div></li>
+      <li><div><h3>Write a new message</h3><p>Select the provider, add a subject, and write your message. You can attach an image or document up to 10&nbsp;MB.</p></div></li>
+      <li><div><h3>Send securely</h3><p>Choose <strong>Send Secure Message</strong>. It goes directly to the provider’s Tebra message center.</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="section section-tint" id="login-help" aria-labelledby="login-heading">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Login help</span>
+      <h2 id="login-heading">Trouble signing in?</h2>
+      <p class="lead">Your login is the email address on your portal account; there is no separate username. The office can help find the problem, but can’t see or retrieve your password.</p>
+    </div>
+    <ul class="cards" role="list">
+      <li><article class="card">
+        <h3>Forgot your password</h3>
+        <ol class="numbered-list">
+          <li>Open the Tebra Patient Portal.</li>
+          <li>Select <strong>Forgot your password?</strong></li>
+          <li>Enter your portal email and choose <strong>Reset password</strong>.</li>
+          <li>Use the temporary password from Tebra’s email.</li>
+          <li>Choose <strong>Create New Password Now</strong>.</li>
+        </ol>
+        <a class="text-link" href="https://portal.kareo.com/" target="_blank" rel="noopener">Reset through Tebra <span aria-hidden="true">↗</span></a>
+      </article></li>
+      <li><article class="card">
+        <h3>Not sure which email</h3>
+        <p>Call the office. After verifying your identity, we can check your portal status and the email on your record. Changing the login email on an active portal may need extra help from Tebra.</p>
+        <a class="text-link" href="tel:+14803138583">Call 480-313-8583 <span aria-hidden="true">→</span></a>
+      </article></li>
+      <li><article class="card">
+        <h3>Never got an invitation</h3>
+        <p>Portal access starts with an invitation email from the practice. Choose <strong>Get Started</strong>, create a password, and enter your date of birth. If it never arrived or expired, call and we can resend it.</p>
+        <a class="text-link" href="tel:+14803138583">Request a new invitation <span aria-hidden="true">→</span></a>
+      </article></li>
+    </ul>
+  </div>
+</section>
+
+<section class="section" id="visit-prep" aria-labelledby="prep-heading">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Forms &amp; appointments</span>
+      <h2 id="prep-heading">Forms, changes, and follow-ups.</h2>
+    </div>
+    <ul class="cards" role="list">
+      <li><article class="card">
+        <h3>Requested forms</h3>
+        <p>Intake and update forms arrive as a secure Tebra link by email or text, such as contact details, medication and allergy updates, consents, or questionnaires. Expected forms but didn’t get them? Call rather than emailing clinical information.</p>
+      </article></li>
+      <li><article class="card">
+        <h3>Reschedule or cancel</h3>
+        <p>When online changes are enabled for your visit, your latest Tebra reminder includes a link to reschedule or cancel. A reschedule request may still need confirmation from the office.</p>
+        <a class="text-link" href="tel:+14803138583">Call for scheduling help <span aria-hidden="true">→</span></a>
+      </article></li>
+      <li><article class="card">
+        <h3>Before each follow-up</h3>
+        <p>Have your current medications, any side effects or changes since your last visit, any requested blood pressure, heart rate, weight, or labs, and your questions ready.</p>
+      </article></li>
+    </ul>
+  </div>
+</section>
+
+<section class="section section-cream" id="portal-features" aria-labelledby="features-heading">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">In your portal</span>
+      <h2 id="features-heading">Records, billing, and family access.</h2>
+      <p class="lead">Available features depend on your account, but the portal keeps common tasks in one secure place.</p>
+    </div>
+    <ul class="cards cards-4" role="list">
+      <li><article class="card"><h3>Health records</h3><p>Review medications, allergies, vitals, and labs. Download a summary of care or send it to another clinician.</p></article></li>
+      <li><article class="card"><h3>Documents</h3><p>Find items shared with you, such as treatment plans and patient education.</p></article></li>
+      <li><article class="card"><h3>Bills &amp; receipts</h3><p>When enabled, see balances, pay bills, and download itemized receipts.</p></article></li>
+      <li><article class="card"><h3>Guest access</h3><p>Invite a parent, caregiver, or trusted family member to permitted parts of your account without sharing your password. Teens turning 18 may need access updated.</p></article></li>
+    </ul>
+  </div>
+</section>
+
+<section class="cta-band" aria-labelledby="cta-heading">
+  <div class="container cta-band-inner">
+    <div>
+      <h2 id="cta-heading">Need a hand?</h2>
+      <p>Call the office for help with the portal, scheduling, or billing.</p>
+    </div>
+    <div class="actions">
+      <a class="button button-light" href="tel:+14803138583">Call 480-313-8583</a>
+      <a class="text-link" href="https://portal.kareo.com/" target="_blank" rel="noopener">Open Patient Portal <span aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+</section>
+  </main>
+  <footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <a class="brand-logo-link" href="index.html" aria-label="Back to Life Mental Health home"><img class="brand-logo-image" src="assets/images/btlmh-logo.webp" alt="Back to Life Mental Health" width="600" height="160" loading="lazy" decoding="async"></a>
+      <p>Psychiatric care for adolescents and adults. In person in Anthem, serving North Phoenix and the North Valley, with telehealth across Arizona.</p>
+      <p>41810 N Venture Dr, Bldg C, Ste C122<br>Anthem, AZ 85086 · Office 5</p>
+    </div>
+    <div>
+      <h3>Care</h3>
+      <a href="services.html">Services overview</a>
+      <a href="psychiatric-evaluation.html">Psychiatric evaluation</a>
+      <a href="medication-management.html">Medication management</a>
+      <a href="telehealth.html">Telehealth</a>
+      <a href="north-phoenix-psychiatric-care.html">North Phoenix &amp; North Valley</a>
+    </div>
+    <div class="footer-conditions">
+      <h3>Conditions</h3>
+      <a href="anxiety.html">Anxiety</a>
+      <a href="depression.html">Depression</a>
+      <a href="adhd.html">ADHD</a>
+      <a href="ptsd.html">PTSD</a>
+      <a href="ocd.html">OCD</a>
+      <a href="bipolar.html">Bipolar</a>
+      <a href="grief-loss.html">Grief &amp; loss</a>
+      <a href="life-transitions.html">Life transitions</a>
+    </div>
+    <div>
+      <h3>Patients</h3>
+      <a href="new-patients.html">New patients</a>
+      <a href="current-patients.html">Current patients</a>
+      <a href="insurance-payment.html">Insurance &amp; private pay</a>
+      <a href="faq.html">FAQs</a>
+      <a href="about.html">About us</a>
+    </div>
+    <div>
+      <h3>Contact</h3>
+      <a href="https://d2oe0ra32qx05a.cloudfront.net/?practiceKey=k_1_108034" target="_blank" rel="noopener">Book an appointment</a>
+      <a href="tel:+14803138583">(480) 313-8583</a>
+      <a href="mailto:Admin@BTLMH.com">Admin@BTLMH.com</a>
+      <span>Fax (949) 703-7732</span>
+      <span>Mon–Thu, 8am–5pm</span>
+      <a href="https://www.google.com/maps/search/?api=1&amp;query=Back%20to%20Life%20Mental%20Health%2C%20Anthem%20AZ&amp;query_place_id=ChIJa6pXTtlxK4cRDzcak9fsa_s" target="_blank" rel="noopener noreferrer">Google reviews</a>
+      <span><a href="https://www.facebook.com/profile.php?id=61552499436523" target="_blank" rel="noopener noreferrer">Facebook</a> · <a href="https://www.instagram.com/backtolifementalhealth/" target="_blank" rel="noopener noreferrer">Instagram</a> · <a href="https://www.linkedin.com/company/103752686/" target="_blank" rel="noopener noreferrer">LinkedIn</a></span>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <span>© <span data-year></span> Back to Life Mental Health LLC · By appointment only</span>
+    <nav aria-label="Legal"><a href="contact.html">Contact</a><a href="privacy.html">Privacy policy</a></nav>
+  </div>
 </footer>
 </body>
 </html>

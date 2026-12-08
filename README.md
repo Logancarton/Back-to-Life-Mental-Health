@@ -8,6 +8,13 @@ The site is intentionally framework-free: plain HTML, CSS, vanilla JavaScript, l
 
 Sensitive and patient-specific workflows remain with Tebra. The public site does not collect portal credentials or protected clinical information.
 
+## How the site is organized
+
+- **One stylesheet.** `styles.css` holds the whole design system (colors, type, header, footer, page heroes, cards, FAQs, closing call to action). `homepage.css` adds homepage-only layout on top. There are no page-specific stylesheets.
+- **One shared header and footer.** Edit `scripts/layout/header.html` or `scripts/layout/footer.html`, then run `python3 scripts/sync-layout.py`. The script copies them into every page and marks the current page in the navigation.
+- **Content lives in the HTML.** `script.js` adds metadata, the menu, the scheduling dialog, and the mobile action bar. It no longer inserts page content.
+- **One home per topic.** Each question has one page that answers it in full; other pages summarize in a sentence and link there. See `docs/site-redesign-2026-12.md` for the map.
+
 ## Hosting state
 
 Production is live on Cloudflare Pages:
