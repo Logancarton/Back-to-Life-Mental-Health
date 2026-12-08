@@ -60,8 +60,8 @@
         <summary class="is-current">Current Patients</summary>
         <ul class="nav-menu" role="list">
           <li><a href="current-patients.html" aria-current="page">Patient resources</a></li>
-          <li><a href="https://portal.kareo.com/" target="_blank" rel="noopener">Patient portal</a></li>
-          <li><a href="https://telehealth.kareo.com/lcarton" target="_blank" rel="noopener">Join a telehealth visit</a></li>
+          <li><a href="current-patients.html#portal-sign-in">Patient portal</a></li>
+          <li><a href="telehealth.html#join">Join a telehealth visit</a></li>
           <li><a href="current-patients.html#secure-message">Message your provider</a></li>
         </ul>
       </details>
@@ -83,9 +83,10 @@
         <a class="button" href="https://portal.kareo.com/" target="_blank" rel="noopener">Open Patient Portal</a>
         <a class="button button-outline" href="https://telehealth.kareo.com/lcarton" target="_blank" rel="noopener">Join Telehealth Visit</a>
       </div>
-      <p>Sign in with the email address on your portal account. First telehealth visit? <a class="inline-link" href="telehealth.html#join">See how joining works</a>.</p>
+      <p>New to the portal? <a class="inline-link" href="#portal-sign-in">See how to sign in</a>. First telehealth visit? <a class="inline-link" href="telehealth.html#join">See how joining works</a>.</p>
     </div>
     <ul class="jump-links jump-links-row" role="list" aria-label="On this page">
+      <li><a href="#portal-sign-in">Sign in to the portal</a></li>
       <li><a href="#secure-message">Message your provider</a></li>
       <li><a href="#login-help">Login help</a></li>
       <li><a href="#visit-prep">Forms &amp; appointments</a></li>
@@ -94,12 +95,35 @@
   </div>
 </section>
 
-<section class="section" id="secure-message" aria-labelledby="message-heading">
+<section class="section" id="portal-sign-in" aria-labelledby="signin-heading">
+  <div class="container split">
+    <div class="section-head">
+      <span class="eyebrow">Patient portal</span>
+      <h2 id="signin-heading">Sign in to your portal.</h2>
+      <p class="lead">Your portal is where you message your provider, review records, and see bills. It runs on Tebra’s secure site, separate from this website.</p>
+      <div class="actions">
+        <a class="button button-large" href="https://portal.kareo.com/" target="_blank" rel="noopener">Open Patient Portal</a>
+      </div>
+      <p class="action-hint">Opens Tebra’s secure portal in a new tab, so this page stays open if you need it.</p>
+    </div>
+    <ol class="steps">
+      <li><div><h3>Open the portal</h3><p>Choose <strong>Open Patient Portal</strong>. Tebra’s sign-in page opens in a new tab.</p></div></li>
+      <li><div><h3>Sign in with your email</h3><p>Your login is the email address on your portal account and the password you created. There is no separate username.</p></div></li>
+      <li><div><h3>First time signing in?</h3><p>Start from the invitation email the practice sent you. Choose <strong>Get Started</strong>, create a password, and enter your date of birth.</p></div></li>
+      <li><div><h3>Stuck?</h3><p>Forgot your password, not sure which email, or never got an invitation? <a href="#login-help">See login help</a> or call <a href="tel:+14803138583">480-313-8583</a>.</p></div></li>
+    </ol>
+  </div>
+</section>
+<section class="section section-tint" id="secure-message" aria-labelledby="message-heading">
   <div class="container split">
     <div class="section-head">
       <span class="eyebrow">Secure messaging</span>
       <h2 id="message-heading">Message your provider.</h2>
       <p class="lead">Use portal messages for medication, treatment, or documents: anything you wouldn’t send by ordinary email or text.</p>
+      <div class="actions">
+        <a class="button button-large" href="https://portal.kareo.com/" target="_blank" rel="noopener">Open Patient Portal</a>
+      </div>
+      <p class="action-hint">Sign in, then follow the steps to send your message.</p>
       <p class="note">For scheduling questions, call the office. Portal messages are not monitored for emergencies.</p>
     </div>
     <ol class="steps">
@@ -111,7 +135,7 @@
   </div>
 </section>
 
-<section class="section section-tint" id="login-help" aria-labelledby="login-heading">
+<section class="section" id="login-help" aria-labelledby="login-heading">
   <div class="container">
     <div class="section-head">
       <span class="eyebrow">Login help</span>
@@ -144,7 +168,7 @@
   </div>
 </section>
 
-<section class="section" id="visit-prep" aria-labelledby="prep-heading">
+<section class="section section-tint" id="visit-prep" aria-labelledby="prep-heading">
   <div class="container">
     <div class="section-head">
       <span class="eyebrow">Forms &amp; appointments</span>
