@@ -63,3 +63,26 @@
   .services-care-approach .home-approach-grid { grid-template-columns: 1fr; }
   .services-care-approach .home-approach-photo img { border-bottom-right-radius: 62px; }
 }
+
+.services-list {
+  background: linear-gradient(180deg, var(--cream), #f3f0e8 42%, var(--cream));
+}
+
+.services-list .service-card {
+  min-width: 0;
+  border-color: #a9bdb3;
+  border-radius: 12px;
+  box-shadow: 0 4px 8px rgba(44, 61, 51, .06), 0 14px 28px rgba(44, 61, 51, .12);
+}
+
+.services-list .service-card h2 {
+  margin-top: 0;
+  font-size: clamp(28px, 4vw, 38px);
+}
+
+.services-list .service-card-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 22px;
+  margin: 20px 0 0;
+}
