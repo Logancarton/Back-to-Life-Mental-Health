@@ -205,8 +205,6 @@ p { margin: 0 0 1em; }
 .button-light { background: white; border-color: white; color: var(--ink); }
 .button-outline-light { background: transparent; color: white; border-color: rgba(255, 255, 255, .5); }
 .text-link { display: inline-flex; gap: 10px; align-items: center; font-weight: 700; color: var(--ink); }
-.text-link span { transition: transform .2s ease; }
-.text-link:hover span { transform: translateX(4px); }
 .text-link:hover { color: var(--rust); }
 
 .eyebrow {
@@ -346,7 +344,6 @@ h2 + .lead, h2 + p { margin-top: 16px; }
 .card-warm { background: var(--peach-soft) !important; border-color: #dfcfc3; }
 a.card { transition: border-color .18s ease, background .18s ease, transform .18s ease; }
 a.card:hover { border-color: var(--sage-dark); transform: translateY(-2px); }
-a.card .card-arrow { margin-top: auto; font-size: 20px; line-height: 1; }
 
 /* Compact numbered points (e.g. "Listen first", "Explain the why"). */
 .points { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
@@ -372,11 +369,10 @@ a.card .card-arrow { margin-top: auto; font-size: 20px; line-height: 1; }
 
 /* Simple bordered link rows (used for "related" destinations). */
 .link-rows { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
-.link-rows a { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 16px; align-items: center; padding: 18px 4px; border-bottom: 1px solid var(--line); }
+.link-rows a { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px 16px; align-items: center; padding: 18px 4px; border-bottom: 1px solid var(--line); }
 .link-rows a:hover { background: var(--cream); color: var(--rust); }
 .link-rows strong { font-size: 17px; }
 .link-rows small { grid-column: 1; color: var(--ink-soft); font-size: 14px; }
-.link-rows span[aria-hidden] { grid-column: 2; grid-row: 1 / span 2; font-size: 20px; }
 
 /* 9. Media & profiles ----------------------------------------------------- */
 .photo { margin: 0; }
