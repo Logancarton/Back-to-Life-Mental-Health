@@ -344,25 +344,14 @@ def rewrite_asset_references(root: Path, replacements: dict[str, str]) -> None:
             path.write_text(text, encoding="utf-8")
 
 
-def prepare_parallel_css(root: Path) -> None:
-    enhancements = root / "enhancements.css"
-    if enhancements.is_file():
-        css = enhancements.read_text(encoding="utf-8")
-        css = re.sub(
-            r'^\s*@import\s+url\(["\']enhancements-base\.css["\']\);\s*',
-            "",
-            css,
-            count=1,
-        )
-        enhancements.write_text(css, encoding="utf-8")
-
-    base_css = root / "enhancements-base.css"
-    if not base_css.is_file():
-        raise RuntimeError("enhancements-base.css is missing from build output.")
-    base_text = base_css.read_text(encoding="utf-8")
-    if "Shared crisis-resource boundary" not in base_text:
-        base_text = f"{base_text.rstrip()}\n\n{CRISIS_CSS}\n"
-        base_css.write_text(base_text, encoding="utf-8")
+def prepare_shared_css(root: Path) -> None:
+    """Make sure the single shared stylesheet carries the crisis-note styles."""
+    styles = root / "styles.css"
+    if not styles.is_file():
+        raise RuntimeError("styles.css is missing from build output.")
+    text = styles.read_text(encoding="utf-8")
+    if "Shared crisis-resource boundary" not in text:
+        styles.write_text(f"{text.rstrip()}\n\n{CRISIS_CSS}\n", encoding="utf-8")
 
 
 def extract_title(text: str, page_name: str) -> str:
@@ -399,19 +388,6 @@ def upsert_meta(text: str, attribute: str, key: str, value: str) -> str:
     if pattern.search(text):
         return pattern.sub(tag, text, count=1)
     return text.replace("</head>", f"  {tag}\n</head>", 1)
-
-
-def ensure_stylesheet_link(text: str) -> str:
-    if 'href="enhancements.css"' not in text:
-        return text
-    if 'href="enhancements-base.css"' in text:
-        return text
-    target = '<link rel="stylesheet" href="enhancements.css">'
-    replacement = (
-        '<link rel="stylesheet" href="enhancements-base.css">\n'
-        f'  {target}'
-    )
-    return text.replace(target, replacement, 1)
 
 
 def ensure_crisis_block(text: str) -> str:
@@ -560,7 +536,6 @@ def normalize_html(path: Path, dimensions: dict[str, tuple[int, int]]) -> tuple[
         )
         text = text.replace(services_footer_link, regional_footer_link, 1)
 
-    text = ensure_stylesheet_link(text)
     text = ensure_crisis_block(text)
 
     route = PUBLIC_PAGES.get(path.name)
@@ -731,7 +706,7 @@ def main() -> int:
         image_pruned_bytes,
     ) = optimize_images(root)
     rewrite_asset_references(root, replacements)
-    prepare_parallel_css(root)
+    prepare_shared_css(root)
 
     html_files = sorted(root.glob("*.html"))
     img_total = 0

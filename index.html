@@ -21,12 +21,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="enhancements.css">
-  <link rel="stylesheet" href="redesign-nav.css">
-  <link rel="stylesheet" href="homepage.css?v=homepage-redesign">
+  <link rel="stylesheet" href="homepage.css">
   <script defer src="script.js"></script>
   <script defer src="homepage-topics.js"></script>
-  <script defer src="homepage-nav.js"></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -75,61 +72,59 @@
 </head>
 <body class="home-page">
   <a class="skip-link" href="#main">Skip to content</a>
-
-  <header class="site-header redesign-header" data-header>
-    <div class="container nav-wrap">
-      <a class="brand brand-logo-link" href="index.html" aria-label="Back to Life Mental Health home"><img class="brand-logo-image" src="assets/images/btlmh-logo.webp" alt="Back to Life Mental Health" width="600" height="160"></a>
-      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-menu-toggle>
-        <span></span><span></span><span></span><span class="sr-only">Toggle navigation</span>
-      </button>
-      <nav class="site-nav" id="site-nav" data-nav data-patient-navigation aria-label="Primary navigation">
-        <a href="index.html" aria-current="page">Home</a>
-        <details class="home-nav-group" name="homepage-navigation">
-          <summary>Services</summary>
-          <ul class="home-nav-links" role="list">
-            <li><a href="services.html">Services Overview</a></li>
-            <li><a href="psychiatric-evaluation.html">Psychiatric Evaluation</a></li>
-            <li><a href="medication-management.html">Medication Management</a></li>
-            <li><a href="telehealth.html">Telehealth</a></li>
-          </ul>
-        </details>
-        <details class="home-nav-group" name="homepage-navigation">
-          <summary>Conditions</summary>
-          <ul class="home-nav-links home-nav-conditions" role="list">
-            <li><a href="anxiety.html">Anxiety</a></li>
-            <li><a href="depression.html">Depression</a></li>
-            <li><a href="adhd.html">ADHD</a></li>
-            <li><a href="ptsd.html">PTSD</a></li>
-            <li><a href="ocd.html">OCD</a></li>
-            <li><a href="bipolar.html">Bipolar Disorder</a></li>
-            <li><a href="grief-loss.html">Grief &amp; Loss</a></li>
-            <li><a href="life-transitions.html">Life Transitions</a></li>
-          </ul>
-        </details>
-        <details class="home-nav-group" name="homepage-navigation">
-          <summary>About Us</summary>
-          <ul class="home-nav-links" role="list">
-            <li><a href="about.html">About the Practice</a></li>
-            <li><a href="north-phoenix-psychiatric-care.html">North Phoenix &amp; North Valley</a></li>
-          </ul>
-        </details>
-        <a href="contact.html">Contact</a>
-        <a href="insurance-payment.html">Insurance &amp; Private Pay</a>
-        <a href="new-patients.html">New Patients</a>
-        <details class="home-nav-group home-nav-group-end" name="homepage-navigation">
-          <summary>Current Patients</summary>
-          <ul class="home-nav-links" role="list">
-            <li><a href="https://portal.kareo.com/">Patient Portal</a></li>
-            <li><a href="https://telehealth.kareo.com/lcarton">Join Telehealth Visit</a></li>
-            <li><a href="current-patients.html#secure-message">Message Your Provider</a></li>
-          </ul>
-        </details>
-      </nav>
-    </div>
-  </header>
-
+  <header class="site-header" data-header>
+  <div class="container nav-wrap">
+    <a class="brand-logo-link" href="index.html" aria-label="Back to Life Mental Health home"><img class="brand-logo-image" src="assets/images/btlmh-logo.webp" alt="Back to Life Mental Health" width="600" height="160"></a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-menu-toggle><span></span><span></span><span></span><span class="sr-only">Toggle navigation</span></button>
+    <nav class="site-nav" id="site-nav" aria-label="Primary navigation" data-nav data-patient-navigation>
+      <a href="index.html" aria-current="page">Home</a>
+      <details class="nav-group" name="site-navigation">
+        <summary>Services</summary>
+        <ul class="nav-menu" role="list">
+          <li><a href="services.html">Services overview</a></li>
+          <li><a href="psychiatric-evaluation.html">Psychiatric evaluation</a></li>
+          <li><a href="medication-management.html">Medication management</a></li>
+          <li><a href="telehealth.html">Telehealth</a></li>
+        </ul>
+      </details>
+      <details class="nav-group" name="site-navigation">
+        <summary>Conditions</summary>
+        <ul class="nav-menu nav-menu-wide" role="list">
+          <li><a href="anxiety.html">Anxiety</a></li>
+          <li><a href="depression.html">Depression</a></li>
+          <li><a href="adhd.html">ADHD</a></li>
+          <li><a href="ptsd.html">PTSD</a></li>
+          <li><a href="ocd.html">OCD</a></li>
+          <li><a href="bipolar.html">Bipolar disorder</a></li>
+          <li><a href="grief-loss.html">Grief &amp; loss</a></li>
+          <li><a href="life-transitions.html">Life transitions</a></li>
+        </ul>
+      </details>
+      <details class="nav-group" name="site-navigation">
+        <summary>About Us</summary>
+        <ul class="nav-menu" role="list">
+          <li><a href="about.html">About the practice</a></li>
+          <li><a href="north-phoenix-psychiatric-care.html">North Phoenix &amp; North Valley</a></li>
+          <li><a href="faq.html">Frequently asked questions</a></li>
+        </ul>
+      </details>
+      <a href="contact.html">Contact</a>
+      <a href="insurance-payment.html">Insurance &amp; Private Pay</a>
+      <a href="new-patients.html">New Patients</a>
+      <details class="nav-group nav-group-end" name="site-navigation">
+        <summary>Current Patients</summary>
+        <ul class="nav-menu" role="list">
+          <li><a href="current-patients.html">Patient resources</a></li>
+          <li><a href="https://portal.kareo.com/" target="_blank" rel="noopener">Patient portal <span aria-hidden="true">&nbsp;↗</span></a></li>
+          <li><a href="https://telehealth.kareo.com/lcarton" target="_blank" rel="noopener">Join a telehealth visit <span aria-hidden="true">&nbsp;↗</span></a></li>
+          <li><a href="current-patients.html#secure-message">Message your provider</a></li>
+        </ul>
+      </details>
+    </nav>
+  </div>
+</header>
   <main id="main">
-    <section class="home-hero" aria-labelledby="home-heading">
+<section class="home-hero" aria-labelledby="home-heading">
       <div class="container home-hero-grid">
         <div class="home-hero-copy">
           <p class="eyebrow home-hero-label">Psychiatric Care</p>
@@ -238,15 +233,55 @@
       </div>
     </section>
   </main>
-
   <footer class="site-footer">
-    <div class="container footer-grid">
-      <div class="footer-brand"><a class="brand brand-footer brand-logo-link" href="index.html"><img class="brand-logo-image" src="assets/images/btlmh-logo.webp" alt="Back to Life Mental Health" width="600" height="160" loading="lazy" decoding="async"></a><p>Independent psychiatric care for Anthem, North Phoenix, and the North Valley, with telehealth throughout Arizona.</p></div>
-      <div><h3>Explore</h3><a href="index.html">Home</a><a href="services.html">Services Overview</a><a href="north-phoenix-psychiatric-care.html">North Phoenix &amp; North Valley</a><a href="medication-management.html">Medication Management</a><a href="new-patients.html">New Patients</a><a href="insurance-payment.html">Insurance &amp; Payment</a><a href="telehealth.html">Telehealth</a><a href="faq.html">FAQs</a><a href="about.html">About Us</a><a href="contact.html">Contact Us</a><a href="privacy.html">Privacy Policy</a></div>
-      <div class="footer-conditions"><h3>Conditions</h3><a href="anxiety.html">Anxiety</a><a href="depression.html">Depression</a><a href="adhd.html">ADHD</a><a href="ptsd.html">PTSD</a><a href="ocd.html">OCD</a><a href="bipolar.html">Bipolar</a><a href="grief-loss.html">Grief &amp; Loss</a><a href="life-transitions.html">Life Transitions</a></div>
-      <div><h3>Contact</h3><a href="https://d2oe0ra32qx05a.cloudfront.net/?practiceKey=k_1_108034" target="_blank" rel="noopener">Schedule an appointment</a><a href="tel:+14803138583">(480) 313-8583</a><a href="mailto:Admin@BTLMH.com">Admin@BTLMH.com</a><span>Fax: (949) 703-7732</span><span class="footer-hours">Office hours: Mon&ndash;Thu, 8am&ndash;5pm</span><p>41810 N Venture Dr<br>Bldg C, Ste C122<br>Anthem, AZ 85086</p></div>
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <a class="brand-logo-link" href="index.html" aria-label="Back to Life Mental Health home"><img class="brand-logo-image" src="assets/images/btlmh-logo.webp" alt="Back to Life Mental Health" width="600" height="160" loading="lazy" decoding="async"></a>
+      <p>Psychiatric care for adolescents and adults. In person in Anthem, serving North Phoenix and the North Valley, with telehealth across Arizona.</p>
+      <p>41810 N Venture Dr, Bldg C, Ste C122<br>Anthem, AZ 85086 · Office 5</p>
     </div>
-    <div class="container footer-bottom"><span>© <span data-year></span> Back to Life Mental Health LLC</span><span>By appointment only • Anthem, Arizona</span></div>
-  </footer>
+    <div>
+      <h3>Care</h3>
+      <a href="services.html">Services overview</a>
+      <a href="psychiatric-evaluation.html">Psychiatric evaluation</a>
+      <a href="medication-management.html">Medication management</a>
+      <a href="telehealth.html">Telehealth</a>
+      <a href="north-phoenix-psychiatric-care.html">North Phoenix &amp; North Valley</a>
+    </div>
+    <div class="footer-conditions">
+      <h3>Conditions</h3>
+      <a href="anxiety.html">Anxiety</a>
+      <a href="depression.html">Depression</a>
+      <a href="adhd.html">ADHD</a>
+      <a href="ptsd.html">PTSD</a>
+      <a href="ocd.html">OCD</a>
+      <a href="bipolar.html">Bipolar</a>
+      <a href="grief-loss.html">Grief &amp; loss</a>
+      <a href="life-transitions.html">Life transitions</a>
+    </div>
+    <div>
+      <h3>Patients</h3>
+      <a href="new-patients.html">New patients</a>
+      <a href="current-patients.html">Current patients</a>
+      <a href="insurance-payment.html">Insurance &amp; private pay</a>
+      <a href="faq.html">FAQs</a>
+      <a href="about.html">About us</a>
+    </div>
+    <div>
+      <h3>Contact</h3>
+      <a href="https://d2oe0ra32qx05a.cloudfront.net/?practiceKey=k_1_108034" target="_blank" rel="noopener">Book an appointment</a>
+      <a href="tel:+14803138583">(480) 313-8583</a>
+      <a href="mailto:Admin@BTLMH.com">Admin@BTLMH.com</a>
+      <span>Fax (949) 703-7732</span>
+      <span>Mon–Thu, 8am–5pm</span>
+      <a href="https://www.google.com/maps/search/?api=1&amp;query=Back%20to%20Life%20Mental%20Health%2C%20Anthem%20AZ&amp;query_place_id=ChIJa6pXTtlxK4cRDzcak9fsa_s" target="_blank" rel="noopener noreferrer">Google reviews</a>
+      <span><a href="https://www.facebook.com/profile.php?id=61552499436523" target="_blank" rel="noopener noreferrer">Facebook</a> · <a href="https://www.instagram.com/backtolifementalhealth/" target="_blank" rel="noopener noreferrer">Instagram</a> · <a href="https://www.linkedin.com/company/103752686/" target="_blank" rel="noopener noreferrer">LinkedIn</a></span>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <span>© <span data-year></span> Back to Life Mental Health LLC · By appointment only</span>
+    <nav aria-label="Legal"><a href="contact.html">Contact</a><a href="privacy.html">Privacy policy</a></nav>
+  </div>
+</footer>
 </body>
 </html>
