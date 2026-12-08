@@ -308,6 +308,9 @@ h2 + .lead, h2 + p { margin-top: 16px; }
 .prose { max-width: 720px; }
 .prose h2 { font-size: clamp(26px, 2.6vw, 32px); margin: 44px 0 12px; }
 .prose h2:first-child { margin-top: 0; }
+.prose h3 { margin: 34px 0 10px; font-size: 19px; }
+.prose ul { padding-left: 22px; }
+.prose li + li { margin-top: 6px; }
 .prose p, .prose li { color: var(--ink-soft); }
 .prose a { text-decoration: underline; text-underline-offset: .2em; }
 
