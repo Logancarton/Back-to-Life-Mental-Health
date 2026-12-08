@@ -202,6 +202,8 @@ p { margin: 0 0 1em; }
 .button:focus-visible { border-radius: 999px; }
 .button-outline { background: transparent; color: var(--ink); border-color: var(--line-strong); }
 .button-outline:hover { background: var(--cream); }
+.button-large { min-height: 58px; padding: 0 34px; font-size: 17px; }
+.action-hint { margin: 12px 0 0; color: var(--ink-soft); font-size: 14px; }
 .button-light { background: white; border-color: white; color: var(--ink); }
 .button-outline-light { background: transparent; color: white; border-color: rgba(255, 255, 255, .5); }
 .text-link { display: inline-flex; gap: 10px; align-items: center; font-weight: 700; color: var(--ink); }
