@@ -325,15 +325,3 @@
   .home-page .home-community .eyebrow { font-size: 9px; }
   .home-page .home-review-action { text-align: left; }
 }
-
-.home-page .home-approach-teaser { padding: clamp(32px, 5vw, 58px) 0; background: var(--cream); }
-.home-page .home-approach-teaser-inner {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px 32px;
-}
-.home-page .home-approach-teaser h2 { font-size: clamp(28px, 3.1vw, 40px); }
-.home-page .home-approach-teaser p { margin: 10px 0 0; color: var(--ink-soft); }
-.home-page .home-approach-teaser a { min-height: 44px; }
