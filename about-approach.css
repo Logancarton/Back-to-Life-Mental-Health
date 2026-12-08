@@ -7,17 +7,41 @@
   display: grid;
   grid-template-columns: .9fr 1fr;
   gap: clamp(30px, 7.5vw, 96px);
-  align-items: center;
+  align-items: start;
 }
 .about-care-approach .home-approach-photo img {
   width: 100%;
-  height: clamp(260px, 30vw, 360px);
+  height: clamp(240px, 27vw, 320px);
   object-fit: cover;
   object-position: center 5%;
   border-radius: 8px 8px 96px 8px;
 }
-.about-care-approach .home-approach-photo .eyebrow { margin: 20px 0 8px; }
-.about-care-approach .home-approach-photo p { margin: 0 0 14px; color: var(--ink-soft); font-size: 17px; }
+.about-care-approach .about-provider-name {
+  margin: 16px 0 3px;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(24px, 2.5vw, 32px);
+}
+.about-care-approach .about-provider-role {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 14px;
+}
+.about-care-approach blockquote {
+  margin: 18px 0;
+  padding-left: 14px;
+  border-left: 2px solid var(--sage);
+  color: var(--ink-soft);
+  font-size: 16px;
+}
+.about-care-approach .about-provider-bio { border-top: 1px solid var(--line); }
+.about-care-approach .about-provider-bio summary {
+  min-height: 44px;
+  padding: 10px 0;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.about-care-approach .about-provider-bio p { margin: 0 0 12px; color: var(--ink-soft); font-size: 14px; }
 .about-care-approach h2 {
   font-family: "Playfair Display", Georgia, serif;
   font-size: clamp(32px, 3.6vw, 47px);
@@ -52,7 +76,7 @@
   border-radius: 50%;
   font-size: 12px;
 }
-.about-care-approach h3 {
+.about-care-approach .home-care-path h3 {
   font-family: "DM Sans", system-ui, sans-serif;
   font-size: 18px;
   line-height: 1.4;
