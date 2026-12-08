@@ -86,3 +86,36 @@
   gap: 12px 22px;
   margin: 20px 0 0;
 }
+
+.services-conditions {
+  scroll-margin-top: 84px;
+}
+
+.services-condition-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.services-condition-links li {
+  max-width: 100%;
+}
+
+.services-condition-links .button {
+  padding: 10px 20px;
+  text-align: center;
+}
+
+.services-condition-links .button:hover {
+  background: #e6eee8;
+  border-color: #e6eee8;
+}
+
+.services-condition-links .button:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 4px;
+}
