@@ -90,3 +90,26 @@
   .redesign-header .site-nav { gap: 10px; font-size: 12px; }
   .redesign-header .home-nav-group > summary { gap: 6px; }
 }
+
+.site-footer .brand-footer.brand-logo-link {
+  display: inline-flex;
+  width: min(100%, 244px);
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: var(--cream);
+}
+
+.site-footer .brand-footer .brand-logo-image {
+  width: 100%;
+  height: auto;
+}
+
+.site-footer .brand-footer.brand-logo-link:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 4px;
+}
+
+.site-footer .brand-logo-link + p {
+  margin-top: 16px;
+  color: rgba(255, 255, 255, .84);
+}
